@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>E-EMAS - Platform Edukasi Kesetaraan Gender</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+ <style>
+ .fade-in { animation: fadeIn 0.3s ease-in-out; }
+ @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+ .slide-in { animation: slideIn 0.3s ease-out; }
+ @keyframes slideIn { from { transform: translateY(10px); opacity: 0; } to { transform:
+translateY(0); opacity: 1; } }
+ }
+ </style>
+</head>
+<body class="bg-gray-50">
+<!-- ===== NAVBAR (paste this at top of every page) ===== -->
+<nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo (klik = Home) -->
+      <div class="flex items-center">
+        <button onclick="goHome()" aria-label="Go to home" class="focus:outline-none">
+          <img src="https://i.ibb.co/jPh8H6YL/Tak-berjudul71-20250829200032.png"
+               alt="E-EMAS Logo" width="110" height="50" class="cursor-pointer">
+        </button>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <!-- Disinii buat menu:D -->
+        
+   <button data-target="glosarium" onclick="navClick(this)" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">E-EMAS Wiki</button>
+          <button data-target="spotlight" onclick="navClick(this)" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">E-EMAS Spotlight</button>
+
+          <button data-target="quiz" onclick="navClick(this)" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Kuis dan Games</button>
+
+          <button data-target="interactive" onclick="navClick(this)" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Dunia Tara</button>
+
+       
+
+          <button data-target="community" onclick="navClick(this)" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Komunitas</button>
+
+          <button data-target="contact" onclick="navClick(this)" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Kontak</button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-pink-600 p-2 rounded-md focus:outline-none" aria-label="Toggle menu">
+          <!-- simple hamburger svg -->
+          <svg id="hamburger" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="closeIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Content -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+    <button data-target="glosarium" onclick="navClick(this)" class="block w-full text-left nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-base font-medium">E-EMAS Wiki</button>
+      
+      <button data-target="spotlight" onclick="navClick(this)" class="block w-full text-left nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-base font-medium">Spotlight</button>
+      <button data-target="quiz" onclick="navClick(this)" class="block w-full text-left nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-base font-medium">Kuis dan Games</button>
+      <button data-target="interactive" onclick="navClick(this)" class="block w-full text-left nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-base font-medium">Dunia Tara</button>
+     
+      <button data-target="community" onclick="navClick(this)" class="block w-full text-left nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-base font-medium">Komunitas</button>
+      <button data-target="contact" onclick="navClick(this)" class="block w-full text-left nav-link text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md text-base font-medium">Kontak</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== NAVBAR CSS  ===== -->
+<style>
+  /* underline hover effect (works with not-Tailwind css too) */
+  .nav-link {
+    position: relative;
+    display: inline-block;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: #ec4899; /* pink-500/pink-600-ish */
+    transition: width .25s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link:focus::after {
+    width: 100%;
+  }
+</style>
+
+<!-- ===== NAVBAR JS (paste ONCE, before closing </body>) ===== -->
+<script>
+  // mapping for page names → file names (adjust if your filenames differ)
+  const pageMap = {
+    home: 'index.html',
+    stories: 'stories.html',
+    spotlight: 'spotlight.html',
+    quiz: 'quiz.html',
+    interactive: 'dunia-tara.html',
+    glosarium: 'wiki.html',
+    community: 'community.html',
+    contact: 'contact.html'
+  };
+
+  function navClick(btn) {
+    const target = btn.getAttribute('data-target');
+    showPage(target);
+    // close mobile menu automatically on navigation
+    const mm = document.getElementById('mobile-menu');
+    if (mm && !mm.classList.contains('hidden')) {
+      toggleMobileMenu();
+    }
+  }
+
+  function showPage(pageId) {
+    // 1) Try single-page behavior (elements with class "page" and matching id)
+    const localEl = document.getElementById(pageId);
+    if (localEl) {
+      // Hide all .page elements, show this one
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      localEl.classList.remove('hidden');
+      // ensure scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 2) If not found locally, redirect to mapped multi-page file (if exists)
+    const file = pageMap[pageId];
+    if (file) {
+      // if already on that file, scroll to top
+      if (window.location.pathname.endsWith(file) || window.location.href.endsWith(file)) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.location.href = file;
+      }
+      return;
+    }
+
+    // 3) last resort: try simple fragment navigation
+    const frag = document.querySelector(`[id^="${pageId}"]`);
+    if (frag) {
+      frag.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    console.warn('showPage: unknown target', pageId);
+  }
+
+  function goHome() {
+    // prefer single-page id 'home', else redirect to index.html
+    if (document.getElementById('home')) {
+      showPage('home');
+    } else {
+      window.location.href = pageMap.home || 'index.html';
+    }
+  }
+
+  function toggleMobileMenu() {
+    const mm = document.getElementById('mobile-menu');
+    const ham = document.getElementById('hamburger');
+    const close = document.getElementById('closeIcon');
+    if (!mm) return;
+    mm.classList.toggle('hidden');
+    // toggle icons
+    if (ham && close) {
+      ham.classList.toggle('hidden');
+      close.classList.toggle('hidden');
+    }
+    // scroll to top for better UX on mobile
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Optional: close mobile menu when clicking outside (nice-to-have)
+  document.addEventListener('click', function(e) {
+    const mm = document.getElementById('mobile-menu');
+    const btn = document.getElementById('mobile-menu-btn');
+    if (!mm) return;
+    if (!mm.classList.contains('hidden')) {
+      // if click is outside menu and outside button, close it
+      if (!mm.contains(e.target) && !btn.contains(e.target)) {
+        toggleMobileMenu();
+      }
+    }
+  });
+</script>
+
+ <!-- ====== REPLACE YOUR #home BLOCK WITH THIS ====== -->
+<section id="home" class="page min-h-screen pt-20 bg-pink-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+   <!-- Tampilan awal -->
+<div class="flex items-center gap-6">
+  
+  <!-- Logo / Judul -->
+  <div class="flex-1">
+   <center> <a href="https://fontmeme.com/fonts/braven-font/">
+      <img src="https://fontmeme.com/permalink/250916/694e4aa23c7b7b10344585921a1826a7.png" 
+           alt="braven-font" border="0" class="max-h-16">
+    </a>
+    <p class="text-lg text-gray-700 mt-4">
+      Kami percaya suara sekecil apapun punya arti besar dalam perjalanan menuju kesetaraan. 
+      Lewat artikel, forum, karya, hingga konten interaktif, kami ingin memberi tempat 
+      bagi semua orang untuk bersuara dan teredukasi.
+    </p>
+  </div>
+
+  <!-- Gambar kecil di samping -->
+  <div class="w-32">
+    <img src="https://i.pinimg.com/736x/0c/9f/03/0c9f03d5c3974a7ce2a5b4b017832bb1.jpg" 
+         alt="Ilustrasi E-EMAS" 
+         class="rounded-lg shadow-md w-100 h-150 ">
+  </div>
+</div>
+
+
+    <!-- Penjelasan disinii -->
+<div class="space-y-6 mt-8">
+
+  <!-- Box 1 -->
+<div class="bg-white rounded-lg shadow-md p-6 flex items-start gap-4 max-w-4xl mx-auto">
+  <img src="https://i.pinimg.com/736x/b9/ff/c4/b9ffc4572d9a4d8a80d395c23cb0d853.jpg" 
+       alt="Icon" class="w-12 h-12 rounded-full shadow">
+  <div>
+    <h2 class="text-xl font-semibold mb-3">
+      Mengapa Masih Penting Edukasi Kesetaraan Gender di Masa Sekarang?
+    </h2>
+    <p class="text-gray-700 leading-relaxed text-sm">
+    
+      Meskipun sudah banyak kemajuan, ketimpangan gender masih nyatanya terjadi dalam berbagai aspek kehidupan lho, teman-teman.  
+      <br><b>Berdasarkan Global Gender Gap Report 2024</b>, kesenjangan gender global baru tertutup sekitar 68,5%, berarti 31,5% kesenjangan masih belum teratasi. 
+      Progresnya dapat dikatakan sangat lambat, peningkatannya 0,1% dari tahun 2023 (68,4%). <br>
+      Hal-hal seperti ini justru lebih banyak terjadi di negara berkembang, seperti Indonesia, daripada negara maju. 
+      Jadi, seberapa penting edukasi ini di zaman sekarang? 
+      <b>Sangat sangat penting!</b> Jangan berhenti menyuarakan dan memperjuangan, ya!
+    </p>
+  </div>
+</div>
+
+
+    <!-- SEARCH + TOPIC CHIPS -->
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div class="lg:col-span-3">
+        <label for="article-search" class="sr-only">Cari artikel</label>
+        <div class="relative">
+          <input id="article-search" type="search" placeholder="Cari artikel... (judul / ringkasan / tag)" class="w-full rounded-full border border-gray-200 px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-200">
+          <svg class="w-5 h-5 absolute right-4 top-3.5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7 7 0 1012 5a7 7 0 004.65 11.65z"/></svg>
+        </div>
+
+        <div id="topicContainer" class="flex gap-2 overflow-x-auto py-3 mt-3">
+ <button data-tag="all" class="chip px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full whitespace-nowrap">Semua</button>
+          <button data-tag="women-in-mens-field" class="chip px-3 py-1 bg-pink-50 text-pink-700 rounded-full whitespace-nowrap">Women In Power </button>
+          <button data-tag="suffrage-history" class="chip px-3 py-1 bg-pink-50 text-pink-700 rounded-full whitespace-nowrap">Sejarah Hak Suara</button>
+          <button data-tag="patriarchy" class="chip px-3 py-1 bg-pink-50 text-pink-700 rounded-full whitespace-nowrap">Cases</button>
+          <button data-tag="action-steps" class="chip px-3 py-1 bg-pink-50 text-pink-700 rounded-full whitespace-nowrap">Actions and Movements</button>
+        </div>
+      </div>
+
+<!-- Jelajahi situs -->
+<aside class="bg-white rounded-lg p-4 shadow lg:col-span-1">
+  <h4 class="font-semibold mb-2">Jelajahi E-EMAS</h4>
+  <ul class="text-sm space-y-3">
+    <li>
+      <button onclick="showPage && showPage('spotlight')" class="flex items-center gap-3 text-left w-full">
+        <img src="https://i.pinimg.com/736x/d3/64/4d/d3644dabb9363ae8d57e28b9b1c906ba.jpg" alt="Spotlight" class="w-8 h-8 rounded-full shadow">
+        <span> Spotlight</span>
+      </button>
+    </li>
+    <li>
+      <button onclick="showPage && showPage('quiz')" class="flex items-center gap-3 text-left w-full">
+        <img src="https://i.pinimg.com/736x/d3/64/4d/d3644dabb9363ae8d57e28b9b1c906ba.jpg" alt="Kuis" class="w-8 h-8 rounded-full shadow">
+        <span> Kuis dan Games</span>
+      </button>
+    </li>
+    <li>
+      <button onclick="showPage && showPage('dunia-tara')" class="flex items-center gap-3 text-left w-full">
+        <img src="https://i.pinimg.com/736x/d3/64/4d/d3644dabb9363ae8d57e28b9b1c906ba.jpg" alt="Dunia Tara" class="w-8 h-8 rounded-full shadow">
+        <span> Dunia Tara</span>
+      </button>
+    </li>
+    <li>
+      <button onclick="showPage && showPage('wiki')" class="flex items-center gap-3 text-left w-full">
+        <img src="https://i.pinimg.com/736x/d3/64/4d/d3644dabb9363ae8d57e28b9b1c906ba.jpg" alt="Wiki" class="w-8 h-8 rounded-full shadow">
+        <span> E-EMAS Wiki</span>
+      </button>
+    </li>
+  </ul>
+</aside>
+    </div>
+    <!-- ARTICLE GRID PREVIEWS -->
+    <div class="mt-6">
+
+      <div id="article-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- CARD: Mandela -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="Nelson Mandela: Revolusi Tanpa Kekerasan" data-excerpt="Kebebasan tidak akan pernah tercapai kalau perempuan masih terbelenggu." data-tags="suffrage-history patriarchy">
+          <img src="https://www.businessandleadership.com/wp-content/uploads/2017/07/mandela-1024x551.jpg" alt="Mandela" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">Nelson Mandela: Revolusi Tanpa Kekerasan</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Kebebasan tidak akan pernah tercapai kalau perempuan masih terbelenggu — refleksi dari perjalanan Mandela yang relevan dengan perjuangan kesetaraan gender.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-mandela')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Navara</span>
+          </div>
+        </article>
+
+        <!-- CARD: Susi -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="Susi Pudjiastuti: Perempuan Tangguh" data-excerpt="Kisah Susi menunjukkan bagaimana perempuan dapat memimpin dan membuat kebijakan tegas." data-tags="women-in-mens-field leadership">
+          <img src="https://bskdn.kemendagri.go.id/website/wp-content/uploads/2019/09/menteri-susi.jpg" alt="Susi" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">Susi Pudjiastuti: Perempuan dari Pangandaran yang Melawan Arus</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Kisah Susi yang mematahkan stereotip di sektor maritim dan menginspirasi pemimpin perempuan di bidang maskulin.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-susi')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Navara</span>
+          </div>
+        </article>
+
+        <!-- CARD: The Sin Nio -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="The Sin Nio: Mulan Indonesia" data-excerpt="Perjuangan The Sin Nio—menyamar dan berjuang demi kemerdekaan." data-tags="women-in-mens-field leadership">
+          <img src="https://cdn.rri.co.id/berita/Pusat_Pemberitaan/o/1722729575015-1000047723/0395zflbjc4g9sc.jpeg" alt="The Sin Nio" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">The Sin Nio — “Mulan” Indonesia</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Kisah The Sin Nio menyoroti pengorbanan perempuan dalam sejarah yang jarang mendapat pengakuan formal.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-sinnio')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Navara</span>
+          </div>
+        </article>
+
+        <!-- CARD: Bu Ana -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="Ketika ''Keimanan'' Jadi Tameng Ketidakadilan: Menelanjangi Hipokrisi Agama soal Kesetaraan Gender" data-excerpt="antara ajaran agama yang seharusnya menjunjung tinggi kesetaraan dan praktik yang justru mendiskriminasi gender tertentu" data-tags="patriarchy">
+          <img src="https://i0.wp.com/rmnews.id/wp-content/uploads/2024/12/Momen-Gus-Miftah-hina-Yati-Pesek.jpeg?fit=1200%2C675&ssl=1" alt="Bu Ana" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">Ketika "Keimanan" Jadi Tameng Ketidakadilan: Menelanjangi Hipokrisi Agama soal Kesetaraan Gender
+</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Antara ajaran agama yang seharusnya menjunjung tinggi keadilan vs para chauvinisme agamis
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-miftah')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Navara </span>
+          </div>
+        </article>
+        <!-- CARD: Bu Ana -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="Bu Ana: Ibu Jilbab Brave Pink" data-excerpt="Ana menjadi simbol perjuangan bangsa yang mengangkat semangat perempuan untuk bersuara." data-tags="action-steps">
+          <img src="https://ftnews.co.id/storage/comp/emak%20berkerudung%20pink3%20290820254.png" alt="Bu Ana" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">Bu Ana: Ibu Jilbab "Brave Pink"</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Simbol keberanian dan inspirasi bagi perempuan untuk bersuara di ruang publik.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-ana')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Syahira </span>
+          </div>
+        </article>
+                <!-- CARD: Bu Ana -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="Jeanne d’Arc (1412–1431): Pahlawan Nasional Prancis dan Orang Suci
+" data-excerpt="Kisah gadis penyelamat prancis yang terkenal karena kepemimpinannya dalam Perang Seratus Tahun melawan Inggris." data-tags="women-in-mens-field leadership">
+          <img src="https://www.art-prints-on-demand.com/kunst/nm_dyudin/Jeanne-dArc.jpg" alt="Bu Ana" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">Jeanne d’Arc (1412–1431): Pahlawan Nasional Prancis dan Orang Suci
+
+</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Kisah gadis penyelamat prancis yang terkenal karena kepemimpinannya dalam Perang Seratus Tahun melawan Inggris.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-jeanne')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Navara </span>
+          </div>
+        </article>
+               <!-- CARD: Bu Ana -->
+        <article class="article-card bg-white rounded-lg shadow p-4 flex flex-col" data-title="Ratu Victoria (1819–1901): Ratu dengan Masa Pemerintahan Terpanjang dalam Sejarah Inggris" data-excerpt="Sang Grandmother of Europe dan kejayaannya pada Era Victoria."data-tags="women-in-mens-field">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE07G73SLAcfc2vCO5g7KTef7iyb4PekiIWA&s" alt="Bu Ana" class="w-full h-36 object-cover rounded mb-3">
+          <h4 class="font-semibold">Ratu Victoria (1819–1901): Ratu dengan Masa Pemerintahan Terpanjang dalam Sejarah Inggris
+</h4>
+          <p class="text-sm text-gray-600 flex-grow mt-2">Sang "Grandmother of Europe" dan kejayaannya pada "Era Victoria".</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button onclick="openArticle('article-victoria')" class="px-3 py-2 bg-red-600 text-white rounded">Baca Selengkapnya</button>
+            <span class="text-xs text-gray-500">By Navara </span>
+          </div>
+        </article>
+        <!-- buat tambahin card -->
+
+      </div> <!-- end grid -->
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== (disini buat searchbar UwU) ====== -->
+<script>
+  (function() {
+    const searchEl = document.getElementById('article-search');
+    const cards = Array.from(document.querySelectorAll('.article-card'));
+    const topicButtons = Array.from(document.querySelectorAll('#topicContainer button'));
+
+    // SEARCH (title, excerpt, tags)
+    if (searchEl) {
+      searchEl.addEventListener('input', () => {
+        const q = searchEl.value.trim().toLowerCase();
+        cards.forEach(c => {
+          const title = (c.dataset.title || '').toLowerCase();
+          const excerpt = (c.dataset.excerpt || '').toLowerCase();
+          const tags = (c.dataset.tags || '').toLowerCase();
+          const match = q === '' || title.includes(q) || excerpt.includes(q) || tags.includes(q);
+          c.style.display = match ? '' : 'none';
+        });
+      });
+    }
+
+    // TOPIC CHIPS
+    topicButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag;
+        // visual
+        topicButtons.forEach(b => b.classList.remove('ring-2','ring-yellow-200'));
+        btn.classList.add('ring-2','ring-yellow-200');
+        // filter
+        cards.forEach(c => {
+          if (tag === 'all') { c.style.display = ''; return; }
+          const tags = (c.dataset.tags || '').split(/\s+/);
+          c.style.display = tags.includes(tag) ? '' : 'none';
+        });
+      });
+    });
+
+    // openArticle: prefer showPage if present and target exists in DOM; fallback to page file
+    window.openArticle = function(slug) {
+      try {
+        // prefer showPage function (single-page)
+        if (typeof showPage === 'function' && document.getElementById(slug)) {
+          showPage(slug);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      } catch(e) { /* ignore */ }
+
+      // fallback: try redirect to slug.html (e.g., article-mandela.html)
+      const slugFile = slug + '.html';
+      window.location.href = slugFile;
+    };
+  })();
+</script>
+
+ <!-- Stories Page -->
+    <!-- Full Article: Mandela -->
+<div id="article-victoria" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-red-700 mb-4">Ratu Victoria (1819–1901): Ratu dengan Masa Pemerintahan Terpanjang dalam Sejarah Inggris
+
+</h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh:Navara</p>
+ <img src="https://mf.b37mrtl.ru/rbthmedia/images/2019.05/article/5cebaa3e85600a5a510d6115.jpg" alt="Nelson Mandela" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+<b><p>Latar Belakang dan Kenaikan Takhta
+ <p>    </b>
+Ratu Victoria lahir pada 24 Mei 1819 dan naik takhta pada usia 18 tahun setelah kematian pamannya, Raja William IV. Ia menjadi ratu pada 20 Juni 1837, dan masa pemerintahannya berlangsung selama 63 tahun, menjadikannya ratu dengan masa pemerintahan terpanjang dalam sejarah Inggris hingga saat itu (sekarang dilampaui oleh Ratu Elizabeth II) .
+
+<P>
+<b><p>Peran Politik dan Sosial
+<p>    </b>
+Meskipun peran monarki mulai berubah menjadi simbolis, Victoria tetap memiliki pengaruh besar dalam hal politik dan diplomasi. Ia bekerja sama dengan para perdana menteri seperti Benjamin Disraeli dan William Gladstone, serta terlibat dalam perluasan Kerajaan Inggris, termasuk penobatannya sebagai Ratu India pada tahun 1877 .
+<P>
+Ia juga membantu menjaga stabilitas politik Inggris dengan menengah antara partai Liberal dan Konservatif, serta mendukung reformasi sosial seperti peningkatan kondisi perumahan dan kesehatan publik .
+<p>
+<p>    <b>Pernikahan dan Keluarga
+<p>    </b>
+Victoria menikah dengan Pangeran Albert dari Saxe-Coburg dan Gotha pada tahun 1840. Albert memainkan peran penting dalam kehidupan politik dan budaya istana, bahkan dianggap sebagai raja tanpa mahkota karena pengaruhnya yang besar. Setelah kematian Albert pada tahun 1861, Victoria menarik diri dari kehidupan publik selama bertahun-tahun, memakai duka hitam hingga akhir hayatnya .
+<p>
+Pasangan ini memiliki sembilan anak, yang kemudian menikah ke berbagai keluarga bangsawan Eropa, menjadikan Victoria dikenal sebagai "nenek Eropa".
+<p>
+<p>    <b>Masa Pemerintahan yang Penuh Perubahan
+<p>    </b>
+Masa pemerintahan Victoria, dikenal sebagai Era Victoria, adalah masa transformasi besar di Inggris:
+<p>
+- Revolusi Industri: Kemajuan teknologi, transportasi, dan manufaktur <br>
+- Perluasan Kerajaan Inggris: Inggris menjadi kekuatan kolonial terbesar di dunia  <br>
+- Reformasi Sosial: Abolisi perbudakan, perbaikan kondisi kerja, dan ekspansi pendidikan <br>
+- Perkembangan Budaya: Munculnya karya-karya sastra dari Dickens, Brontë, dan Eliot
+<P>
+<p>    <b>Serangan dan Upaya Pembunuhan
+<p>    </b>
+Beberapa dekade setelah kematiannya, sidang rehabilitasi dibuka dan Jeanne dinyatakan tidak bersalah. Pada tahun 1920, Gereja Katolik Roma menggumumkannya sebagai orang suci, dan ia menjadi santo pelindung Prancis.
+
+
+   <p>    <b>Warisan dan Pengaruh<p>    </b>
+Ratu Victoria meninggal pada 22 Januari 1901 di Osborne House, Isle of Wight. Ia dimakamkan di Frogmore Royal Mausoleum bersama Pangeran Albert .
+<p>
+Victoria meninggalkan warisan besar berupa:<br>
+- Tradisi monarki konstitusional modern<br>
+- Simbol stabilitas dan moralitas keluarga kerajaan<br>
+- Pengaruh budaya dan politik yang masih terasa hingga kinian terhadap penjajahan.
+  
+   <p><b>Fakta Menarik<p></b>
+- Ia adalah ratu pertama yang naik kereta api (1842) <br>
+- Bisa berbicara dalam beberapa bahasa: Inggris, Jerman, Prancis, Italia, Latin, dan bahkan belajar bahasa Hindi dari pembantunya <br>
+- Menjadi simbol Kekaisaran Britania Raya dan dikenang melalui patung, bangunan, dan hari peringatan seperti Victoria Day<br>
+    <p><p><b>Mindset & “kata-kata kunci” Ratu Victoria dapat disaring menjadi tujuh pilar yang hingga kini masih relevan, baik untuk pemimpin maupun untuk kehidupan pribadi:</b>
+
+<p>
+<b>
+  1. Tugas & Tanggung-jawab mutlak </b>
+<br>
+ “Since it has pleased Providence to place me in this station, I shall do my utmost to fulfil my duty towards my country...”
+<br>
+(Karena Tuhan telah menempatkan saya di tahta ini, saya akan berbuat sekuat tenaga untuk menunaikan tugas saya terhadap negeri) 
+<p>
+Inti: Jabatan bukan hak, melainkan amanah. Ia menekankan “duty first” dalam setiap keputusan.
+
+<p>
+<b>
+  2. Ketahanan & Stoisisme </b>
+<br>
+> “Great events make me quiet and calm; it is only trifles that irritate my nerves.”
+<br>
+(Peristiwa besar membuat saya tenang; hanya hal-hal kecil yang membuat gugup) 
+<p>
+Inti: Tetap tenang di tengah badai—baik itu kehilangan suami, percobaan pembunuhan, maupun tekanan politik.
+
+<p>
+<b>
+  3. Tidak mengenal kata “kalah”  </b>
+<br>
+ “We are not interested in the possibilities of defeat. They do not exist.”
+<br>
+(Kami tidak tertarik pada kemungkinan kekalahan. Itu tidak ada.) 
+<p>
+Inti: Fokus pada solusi; kegagalan hanya dianggap “pelajaran baru” (“We will not have failure—only success and new learning.”).
+
+<p>
+<b>
+  4. Pendekatan empati terhadap rakyat</b>   <br>
+Ia sering mengunjungi daerah yang dilanda bencana, menyumbang dana pribadi, dan menolak kebijakan yang menambah penderitaan rakyat—misalnya menolak larangan distribusi surat pada hari Minggu demi kesejahteraan pekerja pos .
+
+<p>
+
+<p>
+<b>5. Nilai keluarga sebagai benteng moral</b>   <br>
+Setelah kematian Pangeran Albert, Victoria menunjukkan bahwa kesedihan boleh dialami, tetapi tidak boleh menghentikan tanggung-jawab. Ia menekankan pentingnya “rumah yang kukuh” sebagai contoh moral bangsa .
+<p>
+
+<p>
+<b>6. Adaptasi terhadap perubahan zaman</b>   <br>
+Dari revolusi industri hingga ekspansi imperium, ia menerima inovasi (naik kereta api pertama kali untuk raja Inggris, mendukung ilmu pengetahuan) sambil menjaga simbol stabilitas monarki .
+
+
+<p>
+<b>7. Pandangan terhadap peran perempuan (kontroversial tapi jujur)</b>   <br>
+
+ “We women are not made for governing... if we are good women, we must dislike these masculine occupations.”
+<br>
+(Kami perempuan tidak diciptakan untuk memerintah... jika kami wanita baik, pastilah kami membenci pekerjaan maskulin ini) 
+<p>
+Meski terdengar kontradiktif dengan statusnya sebagai kepala negara, kutipan ini menunjukkan keyakinan pribadinya: fungsi utama perempuan adalah di rumah, dan ia menjalankan kekuasaan bukan karena ambisi, melainkan karena “dipakai takdir”.
+
+
+
+<p>
+<b>Ringkas dalam 7 frase ajaib:</b>   <br>
+1. “Duty first, self second.”  <br>
+2. “Keep calm when storms hit.”  <br>
+3. “Defeat is not in my dictionary.”  <br>
+4. “Feel for your people, then act.”  <br>
+5. “Family is the first line of defense.”  <br>
+6. “Move with the times, stand by your values.”  <br>
+7. “Know your role, play it with resolve.”
+<br><br>
+Gunakan pilar-pilar ini sebagai panduan etika kepemimpinan maupun kehidupan pribadi, langsung dari sang “Grandmother of Europe”.
+ </div>
+ </div>
+</div>
+  <!-- Full Article: Mandela -->
+<div id="article-jeanne" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-red-700 mb-4">Jeanne d’Arc (1412–1431): Pahlawan Nasional Prancis dan Orang Suci
+</h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh:Navara</p>
+ <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/01/2025/08/29/unnamed-1019800929.jpg" alt="Nelson Mandela" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+<b><p>Latar Belakang  <p>    </b>
+Jeanne d’Arc, dikenal sebagai La Pucelle d’Orléans (Gadis Orléans), lahir sekitar tahun 1412 di Desa Domrémy, Prancis. Ia berasal dari keluarga petani sederhana dan tidak pernah mengenyam pendidikan formal. Sejak kecil, ia dikenal sangat saleh dan sering menghabiskan waktu di gereja.
+<P>
+<b><p>Misi Ilahi<p>    </b>
+Pada usia 13 tahun, Jeanne mulai mendengar “suara” yang menurutnya berasal dari Santo Mikael, Santo Katarina, dan Santo Margareta. Mereka menyuruhnya menyelamatkan Prancis dari pendudukan Inggris dan membantu Raja Charles VII naik takhta.
+<p>
+<p>    <b>Peran dalam Peratusan Tahun (Hundred Years’ War)<p>    </b>
+Jeanne memimpin pasukan Prancis dalam pertempuran penting, termasuk pengangkatan pengepungan Orléans pada tahun 1429. Kemenangan ini menjadi titik balik dalam Perang Seratus Tahun antara Prancis dan Inggris.
+<p>
+Ia juga berperan penting dalam penobatan Charles VII di Reims, yang memperkuat klaimnya sebagai raja sah Prancis.
+<p>
+<p>    <b>Penangkapan dan Persidangan<p>    </b>
+Pada tahun 1430, Jeanne ditangkap oleh pasukan Burgundi, sekutu Inggris. Ia kemudian dijual kepada Inggris dan mengalami persidangan yang tidak adil di Rouen. Ia didakwa sebagai bidah, penyihir, dan melanggar hukum dengan mengenakan pakaian pria.
+
+Meskipun ia menolak mengubah pendiriannya, ia akhirnya dibakar hidup-hidup pada usia 19 tahun pada 30 Mei 1431.
+<P>
+<p>    <b>Rehabilitasi dan Kanonisasi<p>    </b>
+Beberapa dekade setelah kematiannya, sidang rehabilitasi dibuka dan Jeanne dinyatakan tidak bersalah. Pada tahun 1920, Gereja Katolik Roma menggumumkannya sebagai orang suci, dan ia menjadi santo pelindung Prancis.
+
+
+   <p>    <b>Warisan dan Pengaruh<p>    </b>
+Jeanne d’Arc menjadi simbol nasionalisme, keberanian, dan keyakinan. Ia menginspirasi banyak karya sastra, seni, dan film. Selama Perang Dunia II, tokohnya digunakan sebagai simbol perlawanan terhadap penjajahan.
+ </div>
+ </div>
+</div>
+  <!-- Full Article: Ana -->
+<div id="article-miftah" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-red-700 mb-4">Ketika "Keimanan" Jadi Tameng Ketidakadilan: Menelanjangi Hipokrisi Agama soal Kesetaraan Gender</h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh: Navara</p>
+ <img
+src="https://i0.wp.com/rmnews.id/wp-content/uploads/2024/12/Momen-Gus-Miftah-hina-Yati-Pesek.jpeg?fit=1200%2C675&ssl=1" alt="Ana" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+<p>
+   <h2><strong>Tatapan Kosong di Balik Jilbab</strong></b></h2>
+  <p>Di desa itu, Ustazah Laila lulusan Timur Tengah dengan ijazah merah menyelesaikan khutbah Jumat soal “Kewajiban Menutup Aurat Perempuan”. Setelah shalat, ia menepuk pundak anak perempuan 12 tahun yang baru menangis karena dipaksa menikah oleh walinya. “Sabarlah, Nak. Ini jihad.”
+<p>
+Beberapa kilometer di sana, di kampus elite Jakarta, Dr. Khalid doktor teologi dengan ribuan pengikut Instagram menulis thread panjang soal “Bahaya Feminisme Liberal”. Di akun yang sama, ia memamerkan foto putrinya yang baru lulusan S2 di London dengan caption: “Bangsaku, buktikan perempuan bisa sukses tanpa melawan kodrat!”
+<p>
+Keduanya, seperti jutaan “pakai agama” lainnya, berbicara dalam nada paling suci. Tapi di balik kata-kata mereka, tersimpan kebohongan paling rapuh: mereka tahu Tuhan menyebut “keadilan” 132 kali dalam Al-Qur’an, tapi pura-pura buta tiap kali kata itu bertemu perempuan.
+  <p>
+  <b><strong>Tuhan vs. Tafsir: Siapa yang Salah Paham?</b></strong>
+   <p><b>1. Agama Tidak Pernah Anti-Perempuan; Tafsirlah yang Sakit.</b>
+<p>
+Surah An-Nisa ayat 32 secara eksplisit menyebut:  
+<p>
+    <mark>     “Janganlah kamu ingin (mendapat) seperti yang dimiliki orang lain di antara mereka…” </mark>
+—yang ditafsirkan oleh banyak mufasir kontemporer sebagai larangan mengingkari hak perempuan atas penghasilan, warisan, dan kepemimpinan.
+  <br>
+Namun di pelosok pesantren, ayat ini justru dipakai untuk melarang perempuan bekerja. “Biar tidak iri pada suami,” ucap Kyai itu, sambil menghitung uang infaq dari jamaah perempuan yang justru 80% pengisi kotak amal.
+   <p><b>2. Hadis Palsu sebagai Alat Kekuasaan.</b>
+<p>
+“Perempuan pemimpin, bangsanya hancur.” Hadis ini yang diriwayatkan hanya lewat satu rantai dan dinyatakan lemah oleh Imam Al-Albani masih diulang di mimbar. Tapi ketika Presiden Sri Lanka atau New Zealand (perempuan) justru menangani krisis lebih baik dari laki-laki, mereka beralih: “Itu kafir, lain soal.”
+  <p><p>
+    <h2><b> <strong> Mekanisme Hipokrisi: Lima Wajah Seorang “Relijius Chauvinis” </b> </strong>
+      <p></h2>
+      <!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+</style>
+</head>
+<body>
+
+<table>
+  <tr>
+    <th>Wajah	</th>
+    <th>Bahasa di Mimbar</th>
+    <th>Bahasa di Rumah</th>
+  </tr>
+  <tr>
+    <td>Ayah Zina	</td>
+    <td>“Perempuan harus menjaga aurat supaya tidak dicolek mata laki-laki.”	</td>
+    <td>“Kalau anakku cowok, boleh pacaran; yang penting nanti taubat.”</td> 
+    
+  </tr>
+  <tr>
+     <td>Polisi Syariat		</td>
+    <td>	“Nikah muda solusi generasi bebas seks.”</td>
+    <td>“Anakku baru nikah usia 25, biar S3 dulu.”</td>    
+  </tr>
+  <tr>
+    <td>Menteri Agama</td>
+    <td>	“Perempuan tak cocok jadi pemimpin.”</td>
+    <td>“Ibu saya yang membiayai kuliah saya dengan berjualan di pasar.”</td>
+  </tr>
+  <tr>
+    <td>Akun Twitter Salafi</td>
+    <td>“Feminisme dosa.”	</td>
+    <td>DM ke cewek: “Mbak, boleh kenalan? Saya pengin mut’ah.”</td>
+  </tr>
+  
+</table>
+
+</body>
+</html>
+<P> <p>
+   <strong> <b> Ketika Agama Dijadikan Alat, Bukan Jawaban </strong> </b>
+   <p><b>1. “Tapi Memang Kodratnya Begitu.” </b>
+
+<p>
+Argumen paling populer: perempuan “lebih emosional”, “lebih lemah”, “kodratnya di dapur”. Tapi mereka lupa:  <br>
+- Aisyah r.a. memimpin 10.000 tentara di Perang Jamal.  <br>
+- Khadijah r.a. adalah bos Nabi, bukan “istri yang nurut”.  <br>
+- Di Spanyol Islam, perempuan menjadi qadi (hakim) catatan yang ditemukan dalam arsip Cordoba abad ke-10.
+   <p><b>2. “Takut Sosial Berkembang.”</b>
+     <p> Mereka yang paling keras menolak kesetaraan justru takut kehilangan privilege. Bayangkan: kalau perempuan bisa jadi imam shalat, lalu bagaimana dengan laki-laki yang selalu merasa otomatis lebih tinggi derajatnya hanya karena punya penis?
+<p>
+       <p> <strong>Apa yang Sesungguhnya Diperjuangkan Tuhan?
+         </strong>
+         <p style="color:grey;">“Sesungguhnya orang-orang yang menyerahkan diri kepada Tuhan sambil melakukan kebaikan, tidak ada kekhawatiran atas mereka, dan tidak (pula) mereka bersedih hati.” (QS Al-Baqarah: 112)</p>
+<p>Catatan: ayat ini tidak menyebut gender. Tuhan tidak pernah bilang: “kecuali perempuan yang lagi haid.”
+   <p><p> <strong>Jalan Keluar: Tiga Tantangan bagi Para “Pemuka”</strong>
+   <P><b>
+1. Berani mengakui: tafsir bisa salah.</b>
+<br>
+     Seperti dulu orang berdalih “perbudakan halal”, lalu direvisi. <P>
+     <b>2. Pakai ilmu bukan hafalan.     </b>
+<br>
+   Kalau masih berargumen “perempuan tidak punya otak”, coba debat dengan Prof. Dr. Amina Wadud (Islamic Studies, Virginia) atau Dr. Kecia Ali (Boston University).  <p>
+3. Turunkan amanah bukan cita-cita pribadi.
+<br>
+   Jika memang khawatir “perempuan lemah”, maka didik, jangan diskriminasi. Berikan akses pendidikan, bukan hanya kursi di dapur.
+   <p><p><strong>Penutup: Surat dari Surga untuk Kaum Adam</strong>
+   <p>"Wahai anak Adam, 
+<br><br>
+Ia tidak pernah menciptakan 50% umatnya untuk jadi ‘pelengkap’ yang bisa kau pukul, kau bisukan, kau hancurkan hanya kau merasa lebih kuat.
+<br><br>
+Ia menciptakan kalian berpasang-pasangan bukan berjenjang.
+<br><br>
+Ketika kau berdiri di mihrab dan berkata ‘Allah Maha Adil’, ingat:
+<br><br>
+Keadilan yang kau benci itulah yang akan menuntutmu kelak.
+<br><br>
+Ingat,
+<br>
+Tuhanmu tidak buta gender.”
+     <p>  ----------------   <p>Catatan Kaki untuk Pembaca: 
+<br><br>
+Jika setelah membaca ini Anda masih berdalih “tapi memang agamaku begitu”, coba tanyakan pada diri:
+<br>
+Apakah Anda takut pada perempuan yang setara atau pada Tuhan yang ternyata lebih adil dari tafsir Anda?
+ </div>
+ </div>
+</div>
+<!-- Full Article: Mandela -->
+<div id="article-mandela" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-red-700 mb-4">Nelson Mandela: Revolusi Tanpa Kekerasan Demi
+Kesetaraan Gender</h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh: Avara</p>
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSczNP7gTjjXDZq3WbpYKyJo85-Pc-lGGv4FjoHCRtmujDe2asAqfOpw5sTQLCItgMZo_8&usqp=CAU" alt="Nelson Mandela" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+ <b> “Kebebasan tidak akan pernah tercapai kalau perempuan masih terbelenggu.”</b> </strong>
+<p>
+Nelson Mandela, Sidang Parlemen Pertama Afrika Selatan, 1994
+<p>
+ <b>Pendahuluan: Membela yang Terpinggirkan, Dua Kali Lipat</b>
+<p>
+Ketika sejarah besar ditulis, suara perempuan kerap sekadar footnote. Nelson Mandela menolak narasi
+itu. Ia tak hanya menumbangkan apartheid rasial, tapi juga meruntuhkan tembok diskriminasi gender
+dua bentuk penindasan yang, menurutnya, harus dihapuskan bersamaan.
+<p>
+ <b>1. Dari Penjara ke Parlemen: 27 Tahun yang Mengubah Jalannya Sejarah</b>
+<br>
+27 Tahun di Balik Jeruji: Sekolah Empati
+Selama 27 tahun di penjara Robben Island, Mandela menyaksikan betapa ganda penderitaan
+perempuan kulit hitam diskriminasi rasial dan patriarki. Pengalaman itu melahirkan komitmen:
+kebebasan sejati harus membebaskan semua yang terpinggirkan, termasuk perempuan.
+<p>
+Parlemen Pertama yang Inklusif
+Setelah pemilu demokratis 1994, persentase perempuan di parlemen melonjak dari 2,7% menjadi 27%.
+Mandela memastikan lebih dari sepertiga kursi kabinet diisi perempuan, termasuk Frene Ginwala
+sebagai Ketua Dewan.
+<p>
+ <b>2. Lima Langkah Nyata Mandela untuk Kesetaraan Gender</b>
+<p>
+Langkah Dampak Jangka Panjang
+1. Kuota 30% untuk Perempuan di Parlemen (1992) Target tercapai: hari ini 44% anggota legislatif
+adalah perempuan. <br>
+2. Hari Perempuan Nasional (9 Agustus) Mengenang 20.000 perempuan yang menolak undangundang pass pada 1956. <br>
+3. Ratifikasi CEDAW (1995) Afrika Selatan menjadi negara pertama yang menandatangani Konvensi
+Penghapusan Diskriminasi terhadap Perempuan pasca-apartheid. <br>
+4. Kampanye “Men as Allies” (1997) Mandela aktif mengajak laki-laki menjadi sekutu dalam mengakhiri
+kekerasan berbasis gender. <br>
+5. Anggaran Khusus untuk Kesehatan Reproduksi Penurunan angka kematian ibu sebesar 40% dalam
+10 tahun pertama demokrasi.
+<p>
+ <b>3. Kutipan-Kutipan yang Menggema Hingga Kini</b>
+<p>
+> “Kekerasan terhadap perempuan bukan masalah perempuan. Ini adalah masalah kemanusiaan.”
+<br>
+Mandela, National Men’s March, Pretoria, 1997
+<p>
+> “Ketika kita membebaskan perempuan, kita membebaskan seluruh bangsa.”
+<br>
+—Pidato Mandela di Konferensi Wanita Dunia ke-4, Beijing, 1995
+<p>
+ <b>4. Apa yang Bisa Kita Pelajari Hari Ini?</b>
+<p>
+Bagi Laki-Laki: Jadilah Ally, Bukan Juru Selamat
+Mandela menekankan bahwa privilege harus digunakan untuk meruntuhkan sistem, bukan
+memperkuatnya. Ia menolak retorik “melindungi perempuan” dan memilih istilah “berjuang bersama
+perempuan”.
+<p>
+Bagi Perempuan: Politik Bukan Sekadar Kursi, Tapi Transformasi
+Kehadiran perempuan di parlemen bukan tujuan akhir. Mandela mendorong mereka untuk menulis
+ulang kebijakan dari anggaran kesehatan hingga pendidikan dengan lensa gender.
+<p>
+ <b>Penutup: Revolusi yang Belum Selesai</b>
+<p>
+Nelson Mandela wafat pada 2013, namun pekerjaannya belum selesai. Di Afrika Selatan, kekerasan
+berbasis gender masih tinggi. Di dunia, kesenjangan gender masih lebar. Tapi Mandela menunjukkan
+satu hal: perubahan sistemik dimulai dari keberanian individu untuk tidak lagi netral.
+<p>
+Seperti kata Mandela: <p>
+> “Tidak ada kebebasan yang seutuhnya kalau separuh umat manusia masih terbelenggu.”
+<p>
+ <b>Aksi Kecil untuk Membesarkan Legasi Mandela</b>
+<p>
+1. 67 Menit untuk Kesetaraan: Rayakan Nelson Mandela International Day (18 Juli) dengan 67 menit
+edukasi gender untuk anak-anak. <br>
+2. Dukung Kebijakan Kuota Inklusif: Mulai dari sekolah hingga kantor.<br>
+3. Gunakan Privilege untuk Meruntuhkan Privilege: Laki-laki, jadikan suara kalian untuk menolak
+seksisme—bahkan saat tidak ada perempuan di ruangan.
+<p>
+ <b>Referensi:</b>
+<p>
+: [Nelson Mandela Foundation – Archive on Women’s Rights](https://www.nelsonmandela.org/acomblog/archive-nelson-mandela-and-womens-rights)
+<p>
+: [CNN – “The Ultimate Male Feminist? 5 Things Mandela Did for Women”]
+(https://www.cnn.com/2013/12/08/world/africa/the-ultimate-male-feminist-mandela)
+<p>
+: [UN Deputy Secretary-General – Nelson Mandela Lecture 2017]
+(http://press.un.org/en/2017/dsgsm1116.doc.htm)
+<p>
+: [UN – Nelson Mandela International Day](http://webtv.un.org/en/asset/k1k/k1km8fvk1f)
+<p> ╔═════════════*.·:·.☽✧ ✦ ✧☾.·:·.*═════════════╗<br>
+ </div>
+ </div>
+</div>
+<!-- Full Article: Ana -->
+<div id="article-ana" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-red-700 mb-4">Ibu Ana:
+Seorang ibu dengan jilbab merah muda yang dikenal dengan keberaniannya melawan aparat dan
+kerap disebut pahlawan dengan simbol “brave pink.”</h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh: Syahira</p>
+ <img
+src="https://ftnews.co.id/storage/comp/emak%20berkerudung%20pink3%20290820254.png" alt="Ana" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+<p>
+Sosok ibu dengan jilbab merah muda dan sang merah putih ditangannya, dikenal dengan sebutan Bu
+Ana. Ia telah melakukan aksi berani saat melawan para aparat kepolisian di garda terdepan pada
+demonstrasi di depan gedung DPR RI pada 28 Agustus 2025. Berbagai vidio dan potret Ana yang
+berteriak kepada aparat tersebar luas di sosial media, ia yang sedang menggunakan jilbab merah
+muda yang lekat dengan feminitas menarik perhatian publik.
+<p>
+Warna jilbabnya yang kontras diantara ribuan demonstran pria, suaranya yang tetap lantang saat
+digempur oleh gas air mata, membuat para rakyat Indonesia terkesan dengan Ana.
+<p>
+“Simbol perlawanan itu berwarna pink dari seorang wanita kuat. Rakyat dan Tuhan bersama ibu Ana,”
+tulis warganet.
+<p>
+Warna merah muda yang biasa diartikan dengan kelembutan dan cinta kini menjadi warna penuh
+keberanian untuk memperjuangkan keadilan bangsa.
+<p>
+Ana dianggap pahlawan dengan simbol “brave pink” yang kini dipakai oleh rakyat Indonesia sebagai
+bentuk perlawanan. Menjadi inspirasi pada gerakan “17+8 tuntutan rakyat’’ yang didominasi oleh
+warna merah muda, kerap disebut “brave pink” dari Ana. Adapula hijau, kerap disebut “hero green”
+dari Almarhum Affan Kurniawan yang dilindas oleh aparat.
+<p>
+Ana menaikkan semangat anak bangsa terutama pada kaum perempuan untuk dapat bersuara.
+Kehadiran Ana dapat membuktikan bahwa perempuan juga dapat melawan demi keadilan. Kini,
+semakin banyak perempuan yang mengeluarkan suara dan bantuan dengan segala cara karena
+semangat yang diberikan Ana.
+<p>
+Meski telah tersebar rumor, yaitu vidionya yang viral di sosial media dan dijadikan bahan hujatan
+namun ternyata merupakan hasil AI (Artificial Intelligence), bahkan kebencian terhadapnya bertambah
+saat ia diketahui orang berkebutuhan khusus. Rakyat Indonesia tetap mendukung dan menjadikan Ana
+sebagai pahlawan. Kini, warga asing pun telah mengenal keberadaan Ana, potret aksi beraninya telah
+memasuki koran ternama Belanda.
+<p>
+Ana menjadi simbol perjuangan bangsa Indonesia dalam menghadapi ketidakadilan. Sosoknya
+mewakilkan para perempuan, serta mempererat solidaritas rakyat di tengah situasi sosial dan politik
+yang sedang memanas.
+<p>
+Sumber:<br>
+Tribunjabar.id
+https://wolipop.detik.com/worklife/d-8085918/potret-heroik-ibu-jilbab-pink-di-garis-depan-demodpr-viral-bawa-merah-putih?page=2<br>
+https://news.republika.co.id/berita/t21p2l484/polemik-ibu-jilbab-pink-jadi-inspirasi-gerakan-178-part2
+ </div>
+ </div>
+</div>
+<!-- Full Article: Sinnio -->
+<div id="article-sinnio" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-red-700 mb-4">The Sin Nio: "Mulan" Indonesia </h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh: Avara</p>
+ <img src="https://cdn.rri.co.id/berita/Pusat_Pemberitaan/o/1722729575015-
+1000047723/0395zflbjc4g9sc.jpeg" alt="sinnio" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+ ><strong>
+ Siapa dia?</b></strong><p>
+The Sin Nio (lahir sekitar 1915 di Wonosobo, meninggal 1985 di Jakarta) adalah seorang pejuang
+perempuan keturunan Tionghoa yang ikut mempertahankan kemerdekaan Indonesia dengan
+menyamar sebagai prajurit laki-laki.
+<p>
+ <b>Menyamar demi perang </b><br>
+- Awalnya membantu sebagai tenaga logistik, lalu bergabung ke Kompi 1 Batalion 4 Resimen 18. <br>
+- Memotong rambut, berganti nama menjadi Mochamad Moeksin, dan berlatih senjata golok, tombak,
+hingga bambu runcing. <br>
+- Baru setelah merebut senapan LE dari Belanda, ia memiliki senjata api.<br>
+<p>
+ <b>Perjuangan pasca-kemerdekaan </b> <br>
+- Menjadi janda dengan enam anak dan hidup sangat sulit. <br>
+- 1973 datang ke Jakarta mengurus pensiun, namun baru 1976 diakui resmi sebagai pejuang (SK
+Mahmil Yogya) tanpa tunjangan yang memadai. <br>
+- Sempat gelandangan di rel kereta dekat Stasiun Juanda, menolak pulang ke Wonosobo agar “tidak
+merepotkan bangsa”.<p>
+ <b>Warisan inspiratif</b>
+<p>
+Kisahnya dijuluki “Mulan Indonesia”: perempuan yang rela mengorbankan nyawa, nama, dan
+kenyamanan demi tanah air, namun di usia senja harus bertahan hidup di gubuk reyot—pengingat
+bahwa menghargai pahlawan tak boleh berhenti di ucapan.
+<p> ╔═════════════*.·:·.☽✧ ✦ ✧☾.·:·.*═════════════╗<br>
+ </div>
+ </div>
+</div>
+<!-- Full Article: Susi -->
+<div id="article-susi" class="page hidden min-h-screen pt-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <button onclick="showPage('home')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white
+rounded hover:bg-yellow-700">← Kembali ke Artikel</button>
+ <h1 class="text-3xl font-bold text-black-700 mb-4">Susi Pudjiastuti: Perempuan dari Pangandaran
+yang Melawan Arus</h1>
+ <p class="text-gray-500 mb-6">Ditulis oleh: Navara</p>
+ <img src="https://bskdn.kemendagri.go.id/website/wp-content/uploads/2019/09/menteri-susi.jpg" alt="Nelson Mandela" class="rounded mb-6">
+ <div class="text-gray-800 leading-relaxed space-y-4">
+ <b>Perempuan dari Pangandaran yang Melawan Arus</b>
+<p>
+Susi Pudjiastuti bukanlah nama asing di telinga masyarakat Indonesia. Perempuan kelahiran
+Pangandaran, 15 Januari 1965, ini dikenal sebagai sosok tegas dan berani dalam membela kedaulatan
+laut Indonesia. Ia menjadi Menteri Kelautan dan Perikanan RI periode 2014–2019 dalam Kabinet
+Presiden Joko Widodo dan membuat gebrakan besar dengan menenggelamkan kapal-kapal asing
+yang mencuri ikan di perairan Indonesia.
+<p>
+ <b>Dari Pengusaha Ikan hingga Menjadi Menteri</b>
+<p>
+Sebelum terjun ke dunia politik, Susi adalah seorang pengusaha sukses. Ia adalah pemilik dan Presiden
+Direktur dari PT ASI Pudjiastuti Marine Product, perusahaan yang bergerak di bidang ekspor hasil
+perikanan. Ia juga mendirikan maskapai penerbangan Susi Air yang awalnya digunakan untuk
+mendistribusikan hasil laut ke berbagai daerah di Indonesia.
+<p>
+Meskipun hanya tamatan SMA, Susi membuktikan bahwa pendidikan bukanlah satu-satunya kunci
+sukses. Ketekunan, keberanian, dan empati terhadap sesama menjadi senjata utamanya dalam
+memimpin.
+<p>
+ <b>Keberanian dalam Menegakkan Hukum</b>
+<p>
+Selama menjabat sebagai Menteri, Susi membuat kebijakan kontroversial namun efektif:
+penenggelaman kapal ilegal. Tercatat lebih dari 500 kapal asing ditenggelamkan karena melanggar
+batas wilayah dan melakukan pencurian ikan. Tindakan ini menuai pro dan kontra, namun tidak
+menyurutkan langkah Susi.
+<p>
+> “Kalau kita tidak tegas, laut kita akan habis direbut orang,” ujarnya, seperti dikutip dalam wawancara
+dengan BeautyHaul.
+<p>
+Kebijakan ini berhasil menurunkan praktik illegal fishing secara signifikan dan memperkuat posisi
+Indonesia sebagai negara maritim yang tidak takut menegakkan hukum.
+<p>
+ <b>Pengakuan dan Penghargaan</b>
+<p>
+Susi Pudjiastuti telah menerima berbagai penghargaan, baik dari dalam maupun luar negeri. Beberapa
+di antaranya adalah:
+<p>
+- Pelopor Wisata dari Dinas Kebudayaan dan Pariwisata Jawa Barat (2004)
+- Ganesha Widyajasa Aditama Award dari ITB (2011)
+- Extraordinary Leadership and Significant Contributions to the Economy di APEC (2011)
+<p>
+Namun, bagi Susi, penghargaan tertinggi adalah ketika rakyat Indonesia mulai sadar akan pentingnya
+laut dan sumber daya alamnya.
+<p>
+ <b>Inspirasi bagi Generasi Muda</b>
+<p>
+Susi Pudjiastuti menjadi simbol perempuan tangguh yang tidak hanya berani berbicara, tetapi juga
+berani bertindak. Ia membuktikan bahwa perempuan bisa menjadi pemimpin yang efektif di bidang
+yang selama ini didominasi laki-laki. Banyak anak muda kini menjadikannya sebagai role model,
+terutama mereka yang berasal dari daerah pinggiran dan ingin membuat perubahan besar.
+<p>
+<p>
+ <b>Kesimpulan</b>
+<p>
+Susi Pudjiastuti adalah bukti nyata bahwa keberanian, integritas, dan ketulusan bisa mengubah
+nasional bangsa. Dari seorang pengusaha ikan hingga menjadi menteri yang dihormati, ia
+menunjukkan bahwa perempuan Indonesia mampu menjadi pelopor perubahan di kancah dunia.
+<p>
+ <b>Referensi:</b>
+<p>
+: https://www.beautyhaul.com/blog/ini-dia-deretan-tokoh-perempuan-indonesia-yang-selalumenginspirasi
+<br>
+: https://perpustakaan.upi.edu/tokoh-perempuan-inspiratif-indonesia-menurut-upireaders/<br><br>
+╔═════════════*.·:·.☽✧ ✦ ✧☾.·:·.*═════════════╗<br>
+ </div>
+ </div>
+  </div>
+
+ <div id="stories" class="page hidden min-h-screen pt-16 bg-pink-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <center> <a href="https://fontmeme.com/fonts/darling-girl-font/"><img
+src="https://fontmeme.com/permalink/250829/0277f0a175279aabb6e08b19361c0760.png" alt="darling-girl-font"
+border="0"></a></a>
+ </center>
+ <br><br>
+ <!-- Grid Container -->
+ <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+ <!-- Card 1 -->
+ <div class="story-card bg-white p-6 rounded shadow">
+ <img src="https://www.businessandleadership.com/wp-content/uploads/2017/07/mandela-1024x551.jpg"
+alt="Nelson Mandela" class="rounded mb-4">
+ <h2 class="text-xl font-bold">Nelson Mandela: Revolusi Tanpa Kekerasan</h2>
+ <p class="text-gray-600">“Kebebasan tidak akan pernah tercapai kalau perempuan masih terbelenggu.” -- Nelson
+Mandela, Sidang Parlemen Pertama Afrika Selatan, 1994</p>
+ <a onclick="showPage('article-mandela')" class="mt-4 inline-block px-4 py-2 bg-yellow-600 text-white rounded
+hover:bg-yellow-700 cursor-pointer">
+ Baca Selengkapnya
+</a>
+ </a>
+ </div>
+ <!-- Card 2 -->
+ <div class="story-card bg-white p-6 rounded shadow">
+ <img src="https://rajamedia.co/storage/001/2024/09/teriak-ekspor-pasir-laut-susi-pudjiastuti-sedimen-pentinguntuk-tinggikan-pantura-19092024-102535.jpg" alt="Susi Pudjiastuti" class="rounded mb-4">
+ <h2 class="text-xl font-bold">Susi Pudjiastuti: Perempuan Tangguh</h2>
+ <p class="text-gray-600">Perempuan kelahiran Pangandaran ini dikenal sebagai sosok tegas dan berani dalam
+membela kedaulatan laut Indonesia. Ia menjadi Menteri Kelautan dan Perikanan RI periode 2014–2019.</p>
+ <a onclick="showPage('article-susi')" class="mt-4 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bgyellow-700 cursor-pointer">
+ Baca Selengkapnya
+</a>
+ </div>
+ <!-- Card 3 -->
+ <div class="story-card bg-white p-6 rounded shadow">
+ <img src="https://cdn.rri.co.id/berita/Pusat_Pemberitaan/o/1722729575015-1000047723/0395zflbjc4g9sc.jpeg"
+alt="The Sin Nio" class="rounded mb-4">
+ <h2 class="text-xl font-bold">The Sin Nio: Mulan Indonesia</h2>
+ <p class="text-gray-600">Seorang pejuang perempuan keturunan Tionghoa yang ikut mempertahankan
+kemerdekaan Indonesia dengan menyamar sebagai prajurit laki-laki.</p>
+ <a onclick="showPage('article-sinnio')" class="mt-4 inline-block px-4 py-2 bg-yellow-600 text-white rounded
+hover:bg-yellow-700 cursor-pointer">
+ Baca Selengkapnya
+</a>
+ </div>
+<!-- Card 3 -->
+ <div class="story-card bg-white p-6 rounded shadow">
+ <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p1/835/2025/08/29/demo-ibu306845631.jpg" alt="The Sin Nio" class="rounded mb-4">
+ <h2 class="text-xl font-bold">Bu Ana: Ibu Jilbab "Brave Pink"</h2>
+ <p class="text-gray-600">Seorang ibu dengan jilbab merah muda yang dikenal dengan keberaniannya melawan
+aparat dan kerap disebut pahlawan dengan simbol “brave pink.” </p>
+ <a onclick="showPage('article-ana')" class="mt-4 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bgyellow-700 cursor-pointer">
+ Baca Selengkapnya
+</a>
+
+ </a>
+ </div>
+ <!-- Card 3 -->
+ <div class="story-card bg-white p-6 rounded shadow">
+ <img src="the-sin-nio.jpg" alt="Foto" class="rounded mb-4">
+ <h2 class="text-xl font-bold">(In progress)</h2>
+ <p class="text-gray-600">Preview singkat artikel...</p>
+ <a href="the-sin-nio.html" class="mt-4 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow700">
+ Baca Selengkapnya
+ </a>
+ </div>
+ <!-- Card 3 -->
+ <div class="story-card bg-white p-6 rounded shadow">
+ <img src="the-sin-nio.jpg" alt="Foto" class="rounded mb-4">
+ <h2 class="text-xl font-bold">(In Progress)</h2>
+ <p class="text-gray-600">Preview singkat artikel...</p>
+ <a href="the-sin-nio.html" class="mt-4 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow700">
+ Baca Selengkapnya
+ </a>
+ </div>
+ <script>
+ function showPage(pageId) {
+ document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+ document.getElementById(pageId).classList.remove('hidden');
+ window.scrollTo(0, 0); // biar halaman otomatis ke atas
+}
+</script>
+ </div>
+</div>
+ </div>
+<!-- Quiz & Games Page -->
+<div id="quiz" class="page hidden min-h-screen pt-16 bg-pink-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+    
+    <!-- Judul -->
+    <center>
+      <a href="https://fontmeme.com/fonts/braven-font/">
+        <img src="https://fontmeme.com/permalink/250916/3c123fa8c1d01d8074a2bdd8b0e3c521.png" 
+             alt="braven-font" border="0">
+      </a>
+    </center>
+    <br><br>
+    
+    <!-- UQuiz -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-lg font-semibold text-pink-600 mb-4">Kuis Kepribadian</h2>
+      <center><div id="uquiz_embed" data-quiz-id="gWc7CU" data-width="90%"></div>
+      <script src="https://uquiz.com/embed.js"></script>
+    </div>
+
+    <!-- Shortcut Games -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div onclick="showPage('game1')" class="cursor-pointer bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        🎮 Game 1
+      </div>
+      <div onclick="showPage('game2')" class="cursor-pointer bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        🎮 Game 2
+      </div>
+      <div onclick="showPage('game3')" class="cursor-pointer bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        🎮 Game 3
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Subpage Game 1 -->
+<div id="game1" class="page hidden min-h-screen pt-16 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+    <button onclick="showPage('quiz')" 
+            class="mb-6 inline-block px-4 py-2 bg-pink-600 text-white rounded hover:bg-pink-700">
+      ← Kembali ke Quiz & Games
+    </button>
+    <h2 class="text-2xl font-bold text-pink-600 mb-6">Game 1</h2>
+    <iframe src="https://www.educandy.com/site/resource_embedded.php?activity-code=13d6bc" 
+            width="100%" height="700" style="border:1px solid #ddd; border-radius:8px;"></iframe>
+  </div>
+</div>
+
+<!-- Subpage Game 2 -->
+<div id="game2" class="page hidden min-h-screen pt-16 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+    <button onclick="showPage('quiz')" 
+            class="mb-6 inline-block px-4 py-2 bg-pink-600 text-white rounded hover:bg-pink-700">
+      ← Kembali ke Quiz & Games
+    </button>
+    <h2 class="text-2xl font-bold text-pink-600 mb-6">Game 2</h2>
+    <iframe src="https://www.educandy.com/site/resource_embedded.php?activity-code=13d6be" 
+            width="100%" height="700" style="border:1px solid #ddd; border-radius:8px;"></iframe>
+  </div>
+</div>
+
+<!-- Subpage Game 3 -->
+<div id="game3" class="page hidden min-h-screen pt-16 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+    <button onclick="showPage('quiz')" 
+            class="mb-6 inline-block px-4 py-2 bg-pink-600 text-white rounded hover:bg-pink-700">
+      ← Kembali ke Quiz & Games
+    </button>
+    <h2 class="text-2xl font-bold text-pink-600 mb-6">Game 3</h2>
+    <iframe src="https://www.educandy.com/site/resource_embedded.php?activity-code=13d6c4" 
+            width="100%" height="700" style="border:1px solid #ddd; border-radius:8px;"></iframe>
+  </div>
+</div>
+
+
+ <!-- Interactive Story Page -->
+<div id="interactive" class="page hidden min-h-screen pt-16 bg-pink-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+
+    <!-- Judul -->
+    <a href="https://fontmeme.com/fonts/braven-font/">
+      <img src="https://fontmeme.com/permalink/250829/443da3752e456ebed5ed009db1ce9545.png" 
+           alt="braven-font" border="0" class="mx-auto">
+    </a>
+    <br><br>
+
+    <!-- Embed Canva -->
+    <div class="bg-white rounded-lg shadow-lg p-6">
+      <div style="position: relative; width: 100%; height: 0; padding-top: 56.25%;
+                  overflow: hidden; border-radius: 8px; box-shadow: 0 2px 8px rgba(63,69,81,0.16);">
+        <iframe loading="lazy" 
+                style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;" 
+                src="https://www.canva.com/design/DAGyopy0-_Q/GhNn260pSIOj4lgaK_kNvw/view?embed" 
+                allowfullscreen="allowfullscreen" allow="fullscreen">
+        </iframe>
+      </div>
+      <p class="mt-4 text-sm text-gray-600">
+        <a href="https://www.canva.com/design/DAGyopy0-_Q/GhNn260pSIOj4lgaK_kNvw/view?utm_content=DAGyopy0-_Q&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" 
+           target="_blank" rel="noopener" class="text-pink-600 hover:underline">
+          Cahaya Diantara Gelap
+        </a> oleh Syahira. <p> Full screen untuk pengalaman lebih baik
+      </p>
+    </div>
+
+  </div>
+</div>
+
+ <!-- Community Page -->
+ <div id="community" class="page hidden min-h-screen pt-16 bg-pink-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <div class="text-center mb-8">
+ <center> <a href="https://fontmeme.com/fonts/braven-font/"><img
+src="https://fontmeme.com/permalink/250829/f90c76443c74efd88b9b0688a7d655d9.png" alt="braven-font"
+border="0"></a><br><br>
+ <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+ Bergabunglah dengan komunitas kami yang peduli terhadap kesetaraan gender!
+ Bagikan pengalaman, diskusi ide, dan dukung perjuangan menuju dunia yang lebih adil.
+ </p>
+ </div>
+
+ <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+ <div class="p-6">
+ <h3 class="text-xl font-semibold text-gray-800 mb-4">Papan Diskusi Komunitas</h3>
+ <p class="text-gray-600 mb-6">
+ Gunakan papan diskusi interaktif ini untuk berbagi ide, pengalaman, dan sumber daya.
+ Komunitas ini adalah tempat yang aman untuk semua suara.
+ </p>
+ </div>
+ <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1);border-radius:2px;box-sizing:borderbox;overflow:hidden;position:relative;width:100%;background:#F4F4F4">
+ <p style="padding:0;margin:0">
+ <iframe src="https://padlet.com/embed/87mspyrylsf8cxyw" frameborder="0"
+allow="camera;microphone;geolocation;display-capture;clipboard-write"
+style="width:100%;height:608px;display:block;padding:0;margin:0"></iframe>
+ </p>
+ <div style="display:flex;align-items:center;justify-content:end;margin:0;height:28px">
+ <a href="https://padlet.com?ref=embed" style="display:block;flexgrow:0;margin:0;border:none;padding:0;text-decoration:none" target="_blank">
+ <div style="display:flex;align-items:center;">
+ <img src="https://padlet.net/embeds/made_with_padlet_2022.png" width="114" height="28"
+style="padding:0;margin:0;background:0 0;border:none;box-shadow:none" alt="Made with Padlet">
+ </div>
+ </a>
+ </div>
+ </div>
+ </div>
+
+ <div class="mt-8 grid md:grid-cols-2 gap-6">
+ <div class="bg-white rounded-lg shadow-lg p-6">
+ <h3 class="text-lg font-semibold text-gray-800 mb-3">Aturan Komunitas</h3>
+ <ul class="text-sm text-gray-600 space-y-2">
+ <li>• Hormati pendapat orang lain</li>
+ <li>• Jaga diskusi tetap konstruktif</li>
+ <li>• Tidak ada ujaran kebencian</li>
+ <li>• Berbagi dengan hati yang tulus</li>
+ </ul>
+ </div>
+ <div class="bg-white rounded-lg shadow-lg p-6">
+ <h3 class="text-lg font-semibold text-gray-800 mb-3">Tips Berkontribusi</h3>
+ <ul class="text-sm text-gray-600 space-y-2">
+ <li>• Bagikan pengalaman pribadi</li>
+ <li>• Rekomendasikan sumber edukatif</li>
+ <li>• Ajukan pertanyaan terbuka</li>
+ <li>• Dorong aksi nyata</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </div>
+<!-- E-EMAS Spotlight Page -->
+<div id="spotlight" class="page hidden min-h-screen pt-16 bg-pink-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <!-- HERO -->
+ <section class="relative overflow-hidden rounded-2xl p-10 md:p-14 mb-10
+ bg-gradient-to-br from-fuchsia-100 via-pink-100 to-amber-100">
+ <div class="absolute inset-0 pointer-events-none"
+ style="background: radial-gradient(60% 60% at 20% 10%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 60%),
+ radial-gradient(50% 50% at 90% 20%, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 60%);"></div>
+ <div class="relative">
+ <a href="https://fontmeme.com/fonts/braven-font/"><img src="https://fontmeme.com/permalink/250914/88d4b26109d83bd42fca92f1f019a4a5.png" alt="braven-font" border="0"></a>
+ <p class="mt-4 text-lg md:text-xl text-gray-700 max-w-3xl">
+ Highlight pilihan <b>edisi</b> ini. Rekomendasi musik, film, tokoh, karakter, dan bacaan yang
+ memantik semangat kesetaraan. Update tergantung mood etmin.
+ </p>
+ <div class="mt-6 inline-flex items-center gap-2 text-sm text-fuchsia-700 bg-white/60 backdrop-blur
+ px-4 py-2 rounded-full shadow-sm">
+ <span class="font-semibold">Edisi:</span>
+ <span id="spotlightEdition">Edisi 01</span>
+ </div>
+ </div>
+ </section>
+ <!-- SPOTLIGHT GRID -->
+ <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+ <!-- Woman of the Edition -->
+ <article class="group relative rounded-2xl overflow-hidden shadow-lg bg-white/60 backdrop-blur
+ border border-white/60 hover:shadow-2xl transition-all">
+ <div class="aspect-[16/10] overflow-hidden">
+ <img src="https://i.imgur.com/tqdHHN8.jpeg" alt="Woman of the Edition - Bu Ana"
+ class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+ </div>
+ <div class="p-6">
+ <div class="text-xs uppercase tracking-wider text-fuchsia-700 font-semibold mb-2">Woman of the Edition</div>
+ <h3 class="text-xl font-bold text-gray-900 mb-2">Bu Ana</h3>
+ <p class="text-gray-600">Ibu berjilbab merah muda yang jadi inspirasi tren warna Brave Pink</p>
+ <div class="mt-4 flex items-center gap-2 text-sm text-fuchsia-700">
+ <span>🎖️</span><span>Rekomendasi oleh: Syahira</span>
+ </div>
+ </div>
+ </article>
+ <!-- Song of the Edition -->
+ <article class="group relative rounded-2xl overflow-hidden shadow-lg bg-white/60 backdrop-blur
+ border border-white/60 hover:shadow-2xl transition-all">
+ <div class="aspect-[16/9] bg-black/5">
+ <iframe class="w-full h-full" loading="lazy"
+ src="https://www.youtube.com/embed/baaNwRAhHBo"
+ title="(G)I-DLE - WIFE"
+ frameborder="0"
+ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+ referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ </div>
+ <div class="p-6">
+ <div class="text-xs uppercase tracking-wider text-fuchsia-700 font-semibold mb-2">Song of the Edition</div>
+ <h3 class="text-xl font-bold text-gray-900 mb-2">“Wife” — (G)-IDLE</h3>
+ <p class="text-gray-600">Banyak yang memaknai lagu “Wife” adalah lagu yang menyenggol peran gender
+tradisional yang ditetapkan untuk wanita yang berpusat pada budaya infantilisasi, dan tekanan sosial yang dipaksakan
+pada wanita.</p>
+ <a href="https://www.youtube.com/watch?v=baaNwRAhHBo" target="_blank" rel="noopener"
+ class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-fuchsia-700 hover:underline">
+ Buka di YouTube <span aria-hidden="true">↗</span>
+ </a>
+ </div>
+ </article>
+ <!-- Book of the Edition -->
+ <article class="group relative rounded-2xl overflow-hidden shadow-lg bg-white/60 backdrop-blur
+ border border-white/60 hover:shadow-2xl transition-all">
+ <div class="aspect-[16/10] overflow-hidden">
+ <img src="https://bukukita.com/babacms/displaybuku/103994_f.jpg"
+ alt="Habis Gelap Terbitlah Terang" class="w-full h-full object-cover group-hover:scale-105 transition-transform
+duration-500">
+ </div>
+ <div class="p-6">
+ <div class="text-xs uppercase tracking-wider text-fuchsia-700 font-semibold mb-2">Book of the Edition</div>
+ <h3 class="text-xl font-bold text-gray-900 mb-2">Habis Gelap Terbitlah Terang</h3>
+ <p class="text-gray-600">Surat-surat R.A. Kartini yang jadi pondasi diskursus emansipasi hingga hari ini.</p>
+ <div class="mt-4 flex items-center gap-2 text-sm text-fuchsia-700">
+ <span>📖</span><span>Klasik</span>
+ </div>
+ </div>
+ </article>
+ <!-- Film of the Edition -->
+ <article class="group relative rounded-2xl overflow-hidden shadow-lg bg-white/60 backdrop-blur
+ border border-white/60 hover:shadow-2xl transition-all">
+ <div class="aspect-[16/10] overflow-hidden">
+ <img src="https://upload.wikimedia.org/wikipedia/id/f/ff/Perempuanberkalungsorban.jpg"
+ alt="Perempuan Berkalung Sorban" class="w-full h-full object-cover group-hover:scale-105 transitiontransform duration-500">
+ </div>
+ <div class="p-6">
+ <div class="text-xs uppercase tracking-wider text-fuchsia-700 font-semibold mb-2">Film of the Edition</div>
+ <h3 class="text-xl font-bold text-gray-900 mb-2">Perempuan Berkalung Sorban</h3>
+ <p class="text-gray-600">Film yang mengisahkan Annisa, seorang wanita muda dari keluarga pesantren
+tradisional yang gelisah dengan aturan patriarkal. Annisa merasa kebebasannya terbatasi, dan dia berusaha melawan
+norma yang sering dianggap membatasi perempuan.</p>
+ <div class="mt-4 flex items-center gap-2 text-sm text-fuchsia-700">
+ <span>🎬</span><span>Rekomendasi oleh: Navara</span>
+ </div>
+ </div>
+ </article>
+ <!-- Character of the Edition -->
+ <article class="group relative rounded-2xl overflow-hidden shadow-lg bg-white/60 backdrop-blur
+ border border-white/60 hover:shadow-2xl transition-all">
+ <div class="aspect-[16/10] overflow-hidden">
+ <img src="https://i.pinimg.com/736x/90/56/3b/90563b893bf535102ec6c8c28660bd78.jpg"
+ alt="Ningguang - Genshin Impact" class="w-full h-full object-cover group-hover:scale-105 transition-transform
+duration-500">
+ </div>
+ <div class="p-6">
+ <div class="text-xs uppercase tracking-wider text-fuchsia-700 font-semibold mb-2">Character of the
+Edition</div>
+ <h3 class="text-xl font-bold text-gray-900 mb-2">Ningguang — Genshin Impact</h3>
+ <p class="text-gray-600">Ningguang adalah seorang pengusaha wanita profesional sukses melalui kerja keras
+dan ketekunannya, juga merupakan seorang pemimpin yang strategis. Representasi perempuan dengan kuasa ekonomi
+dan visi dari game Genshin Impact. #HidupMotherNingguang !</p>
+ <div class="mt-4 flex items-center gap-2 text-sm text-fuchsia-700">
+ <span>🧭</span><span>Rekomendasi oleh: Raya</span>
+ </div>
+ </div>
+ </article>
+    <!-- Character of the Edition -->
+ <article class="group relative rounded-2xl overflow-hidden shadow-lg bg-white/60 backdrop-blur
+ border border-white/60 hover:shadow-2xl transition-all">
+ <div class="aspect-[16/10] overflow-hidden">
+ <img src="https://akcdn.detik.net.id/visual/2020/12/15/demo-buruh-aice-5_169.jpeg?w=900&q=80"
+ alt="aice" class="w-full h-full object-cover group-hover:scale-105 transition-transform
+duration-500">
+ </div>
+ <div class="p-6">
+ <div class="text-xs uppercase tracking-wider text-fuchsia-700 font-semibold mb-2">Case of the
+Edition</div>
+ <h3 class="text-xl font-bold text-gray-900 mb-2">Skandal PT Aice VS Buruh</h3>
+ <p class="text-gray-600">PT Aice, sebuah perusahaan produsen es krim di Indonesia memiliki skandal terkait dengan penindasan hak-hak buruh perempuan. Dalam beberapa tahun terakhir, perusahaan tersebut telah mengalami beberapa kasus keguguran dan bayi yang lahir tidak bernyawa di antara buruh perempuan yang bekerja di sana. Kasus ini menunjukkan adanya ketidaksetaraan gender yang disebabkan oleh stigma dari budaya patriarki dan marginalisasi dalam pekerjaan.</p>
+ <div class="mt-4 flex items-center gap-2 text-sm text-fuchsia-700">
+ <span>🧭</span><span>Rekomendasi oleh: Tim</span>
+ </div>
+ </div>
+ </article>
+   <!-- Form Nominasi (Compact Card) -->
+<div class="bg-white rounded-lg shadow-md p-4 max-w-sm">
+  <h3 class="text-md font-semibold text-pink-600 mb-3">Formulir Nominasi</h3>
+  
+  <form action="https://formspree.io/f/xzzayqeg" method="POST" class="space-y-2 text-xs">
+
+    <!-- Nama Calon -->
+    <label class="block">
+      <span class="text-gray-700">Nama/Judul</span>
+      <input type="text" name="nama_calon" required 
+             class="mt-1 block w-full border border-gray-300 rounded-md p-1.5 focus:ring-1 focus:ring-pink-500">
+    </label>
+
+    <!-- Kategori -->
+    <label class="block">
+      <span class="text-gray-700">Kategori</span>
+      <select name="kategori" required 
+              class="mt-1 block w-full border border-gray-300 rounded-md p-1.5 focus:ring-1 focus:ring-pink-500">
+        <option value="">-- Pilih --</option>
+        <option value="woman">Woman</option>
+        <option value="song">Song</option>
+        <option value="book">Book</option>
+        <option value="movie">Movie</option>
+        <option value="character">Character</option>
+        <option value="case">Case</option>
+        <option value="lainnya">Lainnya</option>
+      </select>
+    </label>
+
+    <!-- Alasan -->
+    <label class="block">
+      <span class="text-gray-700">Alasan</span>
+      <textarea name="alasan" rows="2" required
+                class="mt-1 block w-full border border-gray-300 rounded-md p-1.5 focus:ring-1 focus:ring-pink-500"
+                placeholder="Mengapa layak dinominasikan?"></textarea>
+    </label>
+
+    <!-- Data Pengirim -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <label class="block">
+        <span class="text-gray-700">Nama/Inisial Anda</span>
+        <input type="text" name="pengirim_nama" required 
+               class="mt-1 block w-full border border-gray-300 rounded-md p-1.5 focus:ring-1 focus:ring-pink-500">
+      </label>
+
+      <label class="block">
+        <span class="text-gray-700">Kontak</span>
+        <input type="email" name="pengirim_email" 
+               class="mt-1 block w-full border border-gray-300 rounded-md p-1.5 focus:ring-1 focus:ring-pink-500">
+      </label>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" 
+            class="w-full bg-pink-600 text-white px-2 py-1.5 rounded-md text-xs hover:bg-pink-700 transition">
+      Kirim
+    </button>
+
+  </form>
+</div>
+
+ <!-- Slot “Next Up” (opsional) -->
+ <article class="relative rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-white/70 to-white/40
+ backdrop-blur border border-white/60 flex items-center justify-center p-8">
+ <div class="text-center">
+ <div class="mx-auto w-14 h-14 rounded-full bg-fuchsia-600/10 flex items-center justify-center mb-3">⭐</div>
+ <h3 class="text-xl font-bold text-gray-900">Next Up</h3>
+ <p class="text-gray-600 mt-2">Kamu punya nominasi? Kirim lewat form di samping, ya!</p>
+ </div>
+ </article>
+ </section>
+   <br>
+
+ <!-- Community Page -->
+ <div id="community" class="page hidden min-h-screen pt-16 bg-gray-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <div class="text-center mb-8">
+ <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Komunitas E-EMAS</h2>
+ <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+ Bergabunglah dengan komunitas kami yang peduli terhadap kesetaraan gender!
+ Bagikan pengalaman, diskusi ide, dan dukung perjuangan menuju dunia yang lebih adil.
+ </p>
+ </div>
+
+ <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+ <div class="p-6">
+ <h3 class="text-xl font-semibold text-gray-800 mb-4">Papan Diskusi Komunitas</h3>
+ <p class="text-gray-600 mb-6">
+ Gunakan papan diskusi interaktif ini untuk berbagi ide, pengalaman, dan sumber daya.
+ Komunitas ini adalah tempat yang aman untuk semua suara.
+ </p>
+ </div>
+ <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1);border-radius:2px;box-sizing:borderbox;overflow:hidden;position:relative;width:100%;background:#F4F4F4">
+ <p style="padding:0;margin:0">
+ <iframe src="https://padlet.com/embed/87mspyrylsf8cxyw" frameborder="0"
+allow="camera;microphone;geolocation;display-capture;clipboard-write"
+style="width:100%;height:608px;display:block;padding:0;margin:0"></iframe>
+ </p>
+ <div style="display:flex;align-items:center;justify-content:end;margin:0;height:28px">
+ <a href="https://padlet.com?ref=embed" style="display:block;flexgrow:0;margin:0;border:none;padding:0;text-decoration:none" target="_blank">
+ <div style="display:flex;align-items:center;">
+ <img src="https://padlet.net/embeds/made_with_padlet_2022.png" width="114" height="28"
+style="padding:0;margin:0;background:0 0;border:none;box-shadow:none" alt="Made with Padlet">
+ </div>
+ </a>
+ </div>
+ </div>
+ </div>
+ </a>
+ </div>
+ </div>
+ </div>
+
+
+ </div>
+
+ </div>
+ </div>
+ </div>
+ </div>
+<!-- E-EMAS Wiki Page -->
+<div id="glosarium" class="page hidden min-h-screen pt-16 bg-gradient-to-b from-yellow-50 to-pink-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Judul -->
+    <div class="text-center mb-12">
+      <center>
+        <a href="https://fontmeme.com/fonts/braven-font/">
+          <img src="https://fontmeme.com/permalink/250914/11e3b80d76443fe57e8bdad77455e6bf.png" 
+               alt="braven-font" border="0">
+        </a>
+      </center>
+      <p class="text-lg text-gray-600 mt-4">
+        Kumpulan informasi penting seputar kesetaraan gender.
+      </p>
+    </div>
+
+ <!-- Grid Submenu -->
+    
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+
+  <!-- Card 1: Hukum -->
+  <div onclick="showPage('wiki-hukum')" 
+       class="cursor-pointer rounded-lg p-6 shadow hover:shadow-lg transition h-40 flex flex-col justify-end bg-cover bg-center text-white"
+       style="background-image: url('https://i.ibb.co.com/HDjmNftT/e66dd9bf-29b0-4776-9cd0-2c53d5424ae5.jpg');">
+     <img src="https://i.pinimg.com/1200x/fa/25/03/fa25037cd56857bc4064956beb8495a9.jpg" alt="Icon" class="w-9 h-10 rounded-full shadow">
+    <div>
+    </div>
+    <h2 class="text-xl font-semibold"> Kesetaraan Gender dan Hukum</h2>
+    <p class="mt-2 text-sm">Perlindungan hukum yang relevan dengan kesetaraan gender.</p>
+  </div>
+
+  <!-- Card 2: Harus Apa -->
+  <div onclick="showPage('wiki-harusapa')" 
+       class="cursor-pointer rounded-lg p-6 shadow hover:shadow-lg transition h-40 flex flex-col justify-end bg-cover bg-center text-white"
+       style="background-image: url('https://i.ibb.co.com/5hMfC8tv/e8d8ca7d-6c97-4824-9689-f79fe4fed7eb.jpg');">
+     <img src="https://i.pinimg.com/736x/68/44/5b/68445bcf0e0c29741e797d8c175a727a.jpg" alt="Icon" class="w-9 h-10 rounded-full shadow">
+    <div>
+    </div>
+    <h2 class="text-xl font-semibold"> Harus Apa?</h2>
+    <p class="mt-2 text-sm">Panduan jika mengalami diskriminasi gender.</p>
+  </div>
+ 
+  <!-- Card 3: Arsip Kasus -->
+  <div onclick="showPage('wiki-kasus')" 
+       class="cursor-pointer rounded-lg p-6 shadow hover:shadow-lg transition h-40 flex flex-col justify-end bg-cover bg-center text-white"
+       style="background-image: url('https://i.ibb.co.com/kVpDyTsj/da9101eb-7322-480c-9acf-68bd007fd3cf.jpg');">
+    <img src="https://i.pinimg.com/1200x/d0/55/e2/d055e23d8bbdad991d1baf307207c8ae.jpg" alt="Icon" class="w-9 h-10 rounded-full shadow">
+    <div>
+    </div>
+    <h2 class="text-xl font-semibold"> Arsip Kasus</h2>
+    <p class="mt-2 text-sm">Kumpulan kasus ketimpangan gender terbaru.</p>
+  </div>
+  <!-- Card 4: SDG5 Tracker -->
+  <div onclick="showPage('wiki-sdg5')" 
+       class="cursor-pointer rounded-lg p-6 shadow hover:shadow-lg transition h-40 flex flex-col justify-end bg-cover bg-center text-white"
+       style="background-image: url('https://i.ibb.co.com/r2XF5ryQ/5e09881a-1bfe-435d-9a48-8a1d1e708661.jpg');">
+    <img src="https://i.pinimg.com/1200x/89/27/4c/89274c63a4c6ba85e2f66c62cccb3791.jpg" alt="Icon" class="w-9 h-10 rounded-full shadow">
+    <div>
+    </div>
+    <h2 class="text-xl font-semibold"> SDG5 Tracker</h2>
+    <p class="mt-2 text-sm">Data & progres kesetaraan gender.</p>
+  </div>
+  <!-- Card 5: Komunitas Keren -->
+  <div onclick="showPage('wiki-komunitas')" 
+       class="cursor-pointer rounded-lg p-6 shadow hover:shadow-lg transition h-40 flex flex-col justify-end bg-cover bg-center text-white"
+       style="background-image: url('https://i.ibb.co.com/5VvhFnQ/34a9c978-055d-4db2-91ab-7899daeba2fc.jpg');">
+    <img src="https://i.pinimg.com/736x/0a/03/f6/0a03f69de9ba1eefbfdc8bacc330216f.jpg" alt="Icon" class="w-9 h-10 rounded-full shadow">
+    <div>
+    </div>
+    <h2 class="text-xl font-semibold">Komunitas dan Lembaga</h2>
+    <p class="mt-2 text-sm">Lembaga/organisasi/komunitas pendukung kesetaraan. Dukung mereka, yuk!</p>
+  </div>
+
+  <!-- Card 6: Glosarium -->
+  <div onclick="showPage('wiki-glosarium')" 
+       class="cursor-pointer rounded-lg p-6 shadow hover:shadow-lg transition h-40 flex flex-col justify-end bg-cover bg-center text-white"
+       style="background-image: url('https://i.ibb.co.com/pB0n49Mc/b389b2e3-67df-403d-bc7d-3ae0331616f1.jpg');">
+    <img src="https://i.pinimg.com/1200x/35/a0/55/35a055e60fbe89b9cb7af328be91eb74.jpg" alt="Icon" class="w-9 h-10 rounded-full shadow">
+    <div>
+    </div>
+    <h2 class="text-xl font-semibold"> Glosarium</h2>
+    <p class="mt-2 text-sm">Kamus istilah kesetaraan gender.</p>
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+<!-- TEMPLATE SUBPAGE -->
+<!-- SUBPAGE: Kesetaraan Gender & Hukum -->
+<div id="wiki-hukum" class="page hidden min-h-screen pt-20 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Tombol Kembali -->
+    <button onclick="showPage('glosarium')" 
+            class="mb-8 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+      ← Kembali ke Wiki
+    </button>
+
+    <!-- Judul -->
+    <h1 class="text-3xl font-bold mb-10 text-pink-600">Kesetaraan Gender dan Hukum</h1>
+    <p class="text-gray-700 mb-10">
+      Cari tahu bagaimana kesetaraan gender dilihat dalam kacamata hukum Indonesia.
+    </p>
+
+    <!-- Grid Daftar Hukum -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Item 1 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">UUD 1945</span>
+        <h2 class="text-lg font-bold mb-2">Pasal 27 Ayat 1</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          “Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan 
+          dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.”
+        </p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">UU No. 7 Tahun 1984</span>
+        <h2 class="text-lg font-bold mb-2">CEDAW</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Pengesahan Konvensi Penghapusan Segala Bentuk Diskriminasi Terhadap Wanita 
+          (Convention on The Elimination of All Forms of Discrimination Against Women).
+        </p>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">Inpres No. 9 Tahun 2000</span>
+        <h2 class="text-lg font-bold mb-2">Pengarusutamaan Gender</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Instruksi Presiden tentang perencanaan, pelaksanaan, pemantauan, 
+          dan evaluasi kebijakan pembangunan nasional yang berperspektif gender.
+        </p>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">Permen PPPA No. 6 Tahun 2023</span>
+        <h2 class="text-lg font-bold mb-2">Parameter Kesetaraan Gender</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Mengatur parameter kesetaraan gender dalam peraturan perundang-undangan 
+          dan instrumen hukum lainnya.
+        </p>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">UU No. 13 Tahun 2003</span>
+        <h2 class="text-lg font-bold mb-2">Ketenagakerjaan</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Menjamin kesempatan & perlakuan yang sama di bidang ketenagakerjaan, 
+          termasuk perlindungan, pengupahan, kesejahteraan, dan sanksi bagi pelanggaran.
+        </p>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">Permen PPPA No. 2 Tahun 2017</span>
+        <h2 class="text-lg font-bold mb-2">Partisipasi Masyarakat</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Mengatur partisipasi masyarakat dalam pembangunan pemberdayaan perempuan 
+          dan perlindungan anak.
+        </p>
+      </div>
+  <!-- Item 6 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <span class="block text-sm font-semibold text-pink-600 mb-2">Undang-Undang Nomor 23 Tahun 2004 </span>
+        <h2 class="text-lg font-bold mb-2">Penghapusan Kekerasan dalam Rumah Tangga (UU PKDRT)</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+         Hukum di Indonesia dengan tujuan mencegah kekerasan dalam rumah tangga serta mengatur sanksi pidana untuk berbagai bentuk kekerasan lingkup rumah tangga. 
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    </p>
+  </div>
+</div>
+
+<div id="wiki-harusapa" class="page hidden min-h-screen pt-16 bg-gradient-to-b from-pink-50 to-yellow-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Tombol kembali -->
+    <button onclick="showPage('glosarium')" 
+            class="mb-8 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+      ← Kembali ke Wiki
+    </button>
+
+    <!-- Judul -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-pink-600 mb-3">Harus Apa?</h1>
+      <p class="text-gray-600 text-lg">Langkah-langkah jika kamu atau orang lain mengalami diskriminasi gender.</p>
+    </div>
+
+    <!-- Grid Panduan -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Box 1 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Berani Bersuara</h2>
+        <p class="text-gray-700">Keluarkan pendapat dan berekspresi dengan bebas. Suaramu berharga.</p>
+        
+        </div>
+     
+
+      <!-- Box 2 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Laporkan Diskriminasi</h2>
+        <p class="text-gray-700">Segera melapor dan minta bantuan ketika mengalami diskriminasi gender.</p>
+       
+        </div>
+ 
+
+      <!-- Box 3 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Manfaatkan Hukum</h2>
+        <p class="text-gray-700">Gunakan hukum-hukum yang ada untuk melindungi dirimu dari diskriminasi.</p>
+        
+        </div>
+
+      <!-- Box 4 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Dukung Sesama</h2>
+        <p class="text-gray-700">Berikan dukungan kepada orang lain yang mengalami diskriminasi gender.</p>
+      
+   
+      </div>
+
+      <!-- Box 5 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Edukasi Diri dan Orang Lain</h2>
+        <p class="text-gray-700">Terus belajar dan sebarkan edukasi tentang kesetaraan gender.</p>
+      
+      </div>
+
+      <!-- Box 6 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Bantu Mereka Dapatkan Haknya</h2>
+        <p class="text-gray-700">Dukung individu atau kelompok yang terdiskriminasi untuk memperoleh hak-haknya tanpa terkecuali.</p>
+      </div>
+         <!-- Box 6 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Pahami Hak Anda</h2>
+        <p class="text-gray-700">Diskriminasi gender melanggar hak asasi manusia karena dapat menghalangi hak-hak seseorang atau kelompok tertentu. </p>
+       
+
+      </div></div> <br><br>
+      <!-- Judul -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-pink-600 mb-3">Pihak yang Dapat Dihubung</h1>
+      <p class="text-gray-600 text-lg">Jika Anda mengalami diskriminasi gender, Anda dapat menghubungi pihak berikut</p>
+    </div>
+
+    <!-- Grid Panduan -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Box 1 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> SAPA 129 (KemenPPPA):</h2>
+        <p class="text-gray-700">- Hotline: 129<br>-WhatsApp: 08-111-129-129 <br>-Layanan ini bertujuan untuk mempermudah akses pelaporan dan pengaduan kekerasan terhadap perempuan dan anak, serta pendataan kasusnya. </p>
+        
+        </div>
+      <!-- Box 1 -->
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition flex flex-col justify-between">
+        <h2 class="text-xl font-semibold text-pink-600 mb-2"> Pihak Kepolisian:</h2>
+        <p class="text-gray-700">Jika diskriminasi tersebut sudah mengarah pada tindak pidana, seperti pelecehan atau kekerasan seksual, Anda dapat melaporkannya ke kepolisian. 
+ </p>
+  </div>
+</div>
+</div>
+</div>
+<div id="wiki-kasus" class="page hidden min-h-screen pt-16 bg-gradient-to-b from-pink-50 to-yellow-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Tombol kembali -->
+    <button onclick="showPage('glosarium')" 
+            class="mb-8 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+      ← Kembali ke Wiki
+    </button>
+
+    <!-- Judul -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-pink-600 mb-3">Arsip Kasus</h1>
+      <p class="text-gray-600 text-lg">Kumpulan kasus nyata terbaru terkait ketimpangan gender di Indonesia.</p>
+    </div>
+
+    <!-- Grid Kasus -->
+    <div class="space-y-6">
+
+      <!-- Kasus 1 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">1. Orange Bond: Pembiayaan Alternatif untuk Kesetaraan Gender & SDGs</h2>
+        <p class="text-gray-700 mt-2">
+          Bursa Efek Indonesia (BEI) meluncurkan peta jalan dan kerangka kerja untuk instrumen keuangan berkelanjutan bernama <b>Orange Bonds</b> dan <b>Orange Sukuk</b>. Tujuannya mendukung pembiayaan inklusif, pemberdayaan perempuan, dan kesetaraan gender sesuai dengan SDGs.
+        </p>
+        <a href="https://www.cnbcindonesia.com/news/20250908125729-8-664986/video-orange-bondpembiayaan-alternatif-dukung-kesetaraan-gender-sdgs" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+      </div>
+
+      <!-- Kasus 2 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">2. Bernadya Dibanjiri Komentar Pelecehan oleh Warganet</h2>
+        <p class="text-gray-700 mt-2">
+          Bernadya Ribka menerima komentar pelecehan saat mengunggah video pulang kampung. Meski tidak ada yang salah pada videonya, unggahan tersebut dibanjiri komentar pelecehan, termasuk kategori <b>Kekerasan Berbasis Gender Online (KBGO)</b>.
+        </p>
+        <a href="https://www.kompas.com/hype/read/2024/09/25/151910566/bernadya-jadi-sasaran-komentar-bernada-pelecehan-oleh-warganet-saat-bikin?utm_source=Various&utm_medium=Referral&utm_campaign=Top_Mobile" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+      </div>
+
+      <!-- Kasus 3 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">3. Data BPS: Upah Buruh Perempuan Lebih Kecil</h2>
+        <p class="text-gray-700 mt-2">
+          Data terbaru BPS 2025 menunjukkan buruh perempuan masih menerima <b>upah lebih rendah</b> dibandingkan laki-laki, meski beban kerjanya setara bahkan lebih berat. Fakta ini memvalidasi pengalaman diskriminasi upah yang dialami pekerja perempuan sejak 2014–2019.
+        </p>
+        <a href="https://www.konde.co/2025/06/data-bps-sebut-perempuan-diupah-lebih-kecil-dibanding-laki-laki-padahal-banyak-female-breadwinners/" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+      </div>
+
+      <!-- Kasus 4 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">4. Kasus Pelecehan PT. MPI Jatiluhur</h2>
+        <p class="text-gray-700 mt-2">
+          Seorang buruh perempuan berinisial <b>AP</b> melaporkan atasannya <b>AG</b> atas pelecehan yang dialaminya hampir setahun di PT. MPI Jatiluhur, Purwakarta. Kasus ini dilaporkan ke Serikat Pekerja Nasional (SPK) dan menjadi sorotan publik.
+        </p>
+        <a href="https://share.google/MRqu9XeKTnFx1hf1V" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+      </div>
+
+      <!-- Kasus 5 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">5. Istri Tewas Setelah Mengalami KDRT</h2>
+        <p class="text-gray-700 mt-2">
+          Seorang ibu rumah tangga berinisial <b>BPMF (28)</b> tewas akibat KDRT oleh suaminya <b>FA (36)</b> di Lombok Tengah. Kasus tragis ini kembali menegaskan urgensi pencegahan kekerasan dalam rumah tangga.
+        </p>
+        <a href="https://share.google/YL7yTG13SAGT9MIT1" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+      </div>
+         <!-- Kasus 2 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">6. Kesetaraan Gender di Dunia Kerja Masih Formalitas, Terabaikan dalam ESG</h2>
+        <p class="text-gray-700 mt-2">
+          Pada 11 September 2025, Wita Krisanti bicara di acara Katadata Sustainability Action for The Future Economy (SAFE) 2025 di Jakarta. Beliau kritik bahwa kesetaraan gender sering diabaikan dalam penerapan ESG perusahaan, meski secara formal sudah ada aturan. Contoh: Wanita masih hadapi diskriminasi upah, minim posisi eksekutif, dan beban kerja tidak adil, plus rentan harassment seksual. Ini mirip dengan riset di Universitas Gadjah Mada yang bilang <b>wanita di industri akuntansi dan audit masih kena ketimpangan gender.</b>.
+        </p>
+        <a href="https://katadata.co.id/info/68c2cfd538064/ibcwe-implementasi-kesetaraan-gender-penting-dalam-tata-kelola-perusahaan" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+        
+      </div>
+         <!-- Kasus 2 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">7. Kapolri "Berkomitmen" Wujudkan Kesetaraan Gender</h2>
+        <p class="text-gray-700 mt-2">
+          Di X, isu ini ramai dibahas, postingan tentang Kapolri yang <b> tunjuk tiga Polwan jadi Kapolres via Surat Telegram ST/1422/VI/KEP./2025</b>, sebagai langkah maju kesetaraan di kepolisian. Tapi ada juga kritik soal standar ganda, misalnya kenapa kasus cat-calling oleh figur publik seperti Hotman Paris nggak viral atau dilaporin, sementara tuntutan kesetaraan gender sering dianggap <b>"feminist standar ganda".</b>.
+        </p>
+        <a href="https://www.liputan6.com/news/read/6069417/kapolri-tunjuk-tiga-polwan-jabat-kapolres-komitmen-wujudkan-kesetaraan-gender?page=2" target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+        
+      </div>
+             <!-- Kasus 2 -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-pink-600">8. RUU Perlindungan Pekerja Rumah Tangga (PRT) dan Isu Gender</h2>
+        <p class="text-gray-700 mt-2">
+         RUU PRT lagi jadi sorotan karena dorongan untuk disahkan makin kenceng di 2025. <b>Pekerja rumah tangga, yang 80% adalah perempuan, sering banget hadapi diskriminasi gender</b>, mulai dari gaji rendah, jam kerja tak manusiawi, sampai kekerasan fisik dan seksual. Jala PRT mengatakan, banyak PRT tidak punya perlindungan hukum formal, dan ini jadi isu kesetaraan gender karena mayoritas korban adalah perempuan dari kelompok rentan. <b>Banyak netizen yang kritik lambannya DPR ngurus RUU ini, padahal sudah digodok belasan tahun.</b>
+        </p>
+        <a href="https://komnasperempuan.go.id/siaran-pers-detail/siaran-pers-komnas-perempuan-peringatan-hari-pekerja-rumah-tangga-prt-internasional-2025#:~:text=%E2%80%9CSalah%20satu%20kasus%20yang%20terdokumentasikan,kekerasan%20kepada%20PRT%20di%20Indonesia." target="_blank" class="text-sm text-blue-600 underline mt-2 inline-block">Baca kasus</a>
+        
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="wiki-sdg5" class="page hidden min-h-screen pt-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <button onclick="showPage('glosarium')" 
+            class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+      ← Kembali ke Wiki
+    </button>
+    <h1 class="text-3xl font-bold mb-6 text-pink-600">SDG5 Tracker</h1>
+    <p class="text-gray-700 mb-8">
+      Ringkasan data & progres kesetaraan gender (SDG5) di dunia dan Indonesia.
+    </p>
+
+    <div class="space-y-6">
+
+      <!-- Fakta Global -->
+      <div class="flex gap-4 bg-white shadow-md rounded-lg p-6">
+        <img src="https://i.pinimg.com/1200x/fb/5f/4f/fb5f4f7b3734bec5f625ad2637ed0134.jpg" alt="Icon" class="w-12 h-12">
+        <div>
+          <h2 class="text-lg font-semibold text-yellow-700"> Fakta Global</h2>
+          <ul class="list-disc list-inside text-gray-700 mt-2">
+            <li>Perempuan hanya menduduki <b>27% kursi parlemen</b> dunia (UN Women).</li>
+            <li>Hanya <b>43% rencana aksi iklim</b> menyinggung gender, mayoritas menggambarkan perempuan sebagai pihak rentan (Brookings, UNICEF).</li>
+            <li>Lebih dari <b>1 dari 10 perempuan (15–49 tahun)</b> menjadi korban kekerasan pasangan intim (PBB, 2021).</li>
+            <li><b>1,2 miliar+</b> perempuan hidup di negara dengan akses aborsi aman terbatas (PBB, 2022).</li>
+            <li>Perempuan melakukan pekerjaan perawatan <b>70% lebih banyak</b> dari laki-laki.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kesenjangan Gender Global -->
+      <div class="flex gap-4 bg-white shadow-md rounded-lg p-6">
+        <img src="https://i.pinimg.com/736x/aa/d4/10/aad4109e64d5c115cbc7794fc1bded91.jpg" alt="Icon" class="w-12 h-12">
+        <div>
+          <h2 class="text-lg font-semibold text-yellow-700"> Kesenjangan Gender Global</h2>
+          <p class="text-gray-700 mt-2">
+            Skor global <b>68,8% (2025)</b>, naik tipis dari 68,4% (2024).  
+            Dengan tren saat ini, dibutuhkan <b>123 tahun</b> untuk mencapai paritas penuh (WEF).
+          </p>
+          <p class="text-gray-700 mt-2">
+            <b>9 negara</b> telah menutup >80% kesenjangan: Islandia, Norwegia, Finlandia, Selandia Baru, Swedia, Jerman, Nikaragua, Namibia, Lituania.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ekonomi & Kepemimpinan -->
+      <div class="flex gap-4 bg-white shadow-md rounded-lg p-6">
+        <img src="https://i.pinimg.com/736x/f0/b3/89/f0b3891d96eacfb776ed22ffc189a697.jpg" alt="Icon" class="w-12 h-12">
+        <div>
+          <h2 class="text-lg font-semibold text-yellow-700"> Ekonomi & Kepemimpinan</h2>
+          <ul class="list-disc list-inside text-gray-700 mt-2">
+            <li>Manajemen puncak perempuan naik dari <b>25,7% (2015)</b> → <b>28,1% (2024)</b>, stagnasi pasca-2022.</li>
+            <li>Perempuan <b>55,2% lebih mungkin</b> ambil jeda karier, rata-rata <b>19,6 bulan</b> (vs 13,9 bulan pria).</li>
+            <li>Ekonomi perawatan masih kurang dimanfaatkan padahal bisa mendongkrak produktivitas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pendidikan vs Dunia Kerja -->
+      <div class="flex gap-4 bg-white shadow-md rounded-lg p-6">
+        <img src="https://i.pinimg.com/736x/7d/92/af/7d92afd478b667f70cb0fd4b2f2f9677.jpg" alt="Icon" class="w-12 h-12">
+        <div>
+          <h2 class="text-lg font-semibold text-yellow-700"> Pendidikan dan Dunia Kerja</h2>
+          <p class="text-gray-700 mt-2">
+            Perempuan unggul di pendidikan tinggi, tetapi hanya <b>29,5% manajer senior</b> berpendidikan tinggi adalah perempuan.
+          </p>
+          <p class="text-gray-700 mt-2">
+            Ada <b>gap sistemik</b> antara talenta siap kerja dengan representasi kepemimpinan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Indonesia -->
+      <div class="flex gap-4 bg-white shadow-md rounded-lg p-6">
+        <img src="https://i.pinimg.com/1200x/f3/62/85/f362851a825c65cda53e7aa11545689b.jpg" alt="Icon" class="w-12 h-12">
+        <div>
+          <h2 class="text-lg font-semibold text-yellow-700">Indonesia</h2>
+          <ul class="list-disc list-inside text-gray-700 mt-2">
+            <li><b>IKG 2024:</b> 0,421, turun signifikan (BPS).</li>
+            <li>Partisipasi perempuan: Teknologi 27%, Akademisi IT 35,7%, Spesialis kedokteran 41,6%, Politik 22,14%.</li>
+            <li><b>1 dari 4 perempuan</b> di Indonesia mengalami kekerasan fisik/seksual sepanjang hidupnya (SPHPN 2024, KemenPPPA).</li>
+            <li><b>20,9% Anak Indonesia Tumbuh Tanpa Figur Ayah (Fatherless)</b> menyebabkan anak-anak tersebut mengalami hambatan perkembangan emosi, sosial, dan kognitif. Survei dari Badan Pusat Statistik (BPS), pada tahun 2021 juga menunjukkan hanya 37,17 persen anak usia 0–5 tahun dibesarkan kedua orang tua secara bersamaan.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="wiki-komunitas" class="page hidden min-h-screen pt-16 bg-gradient-to-b from-yellow-50 to-pink-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Tombol kembali -->
+    <button onclick="showPage('glosarium')" 
+            class="mb-8 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+      ← Kembali ke Wiki
+    </button>
+
+    <!-- Judul -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-pink-600 mb-3">Komunitas dan Lembaga</h1>
+      <p class="text-gray-600 text-lg">Daftar organisasi pendukung kesetaraan gender, baik internasional maupun nasional.</p>
+    </div>
+
+    <!-- Bagian Internasional -->
+    <h2 class="text-2xl font-bold text-yellow-700 mb-4">🌍 Internasional</h2>
+    <div class="space-y-6 mb-10">
+
+      <!-- UN Women -->
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-6 hover:shadow-lg transition">
+        <!-- Slot Logo -->
+        <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">
+          <img src="https://scholarships.af/wp-content/uploads/2022/07/UN-Women-logo.png" alt="Italian Trulli">
+
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-pink-600">UN Women</h3>
+          <p class="text-gray-700 mt-2">
+            Badan PBB yang secara khusus didedikasikan untuk mempercepat kemajuan dalam memenuhi kebutuhan dan hak-hak perempuan serta anak perempuan secara global.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bagian Nasional -->
+    <h2 class="text-2xl font-bold text-yellow-700 mb-4">🇮🇩 Nasional</h2>
+    <div class="space-y-6">
+
+      <!-- Komnas Perempuan -->
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-6 hover:shadow-lg transition">
+        <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">
+           <img src="https://hellomotion.com/sites/default/files/komnasperempuan/karya%2052.png?1689044992" alt="Italian Trulli">
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-pink-600">Komnas Perempuan</h3>
+          <p class="text-gray-700 mt-2">
+            Komisi Nasional Anti-Kekerasan terhadap Perempuan yang berupaya menghapus segala bentuk kekerasan terhadap perempuan dan meningkatkan pemenuhan hak asasi perempuan.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-6 hover:shadow-lg transition">
+        <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">
+          <img src="https://www.koalisiperempuan.or.id/wp-content/uploads/2012/09/logo298x295.jpg" alt="Italian Trulli">
+
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-pink-600">Koalisi Perempuan Indonesia (KPI)</h3>
+          <p class="text-gray-700 mt-2">
+            Gerakan perempuan berbasis masyarakat untuk mewujudkan kesetaraan gender.
+          </p>
+        </div>
+      </div>
+
+      <!-- KAPAL -->
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-6 hover:shadow-lg transition">
+        <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">
+          <img src="https://kapalperempuan.org/wp-content/uploads/2024/11/logo-kapal.png" alt="Italian Trulli">
+
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-pink-600">Institut Lingkaran Pendidikan Alternatif (KAPAL)</h3>
+          <p class="text-gray-700 mt-2">
+            Lembaga yang bekerja di tingkat provinsi dan kabupaten untuk memberdayakan perempuan melalui berbagai program pendidikan alternatif.
+          </p>
+        </div>
+      </div>
+
+      <!-- Jakarta Feminis -->
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-6 hover:shadow-lg transition">
+        <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">
+          <img src="https://jakartafeminist.com/wp-content/uploads/2020/08/JakartaFeminist_Logo_2021_Orange.png" alt="Italian Trulli">
+
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-pink-600">Jakarta Feminis</h3>
+          <p class="text-gray-700 mt-2">
+            Komunitas feminis di Jakarta untuk menjunjung feminisme dan kesetaraan gender.
+          </p>
+        </div>
+      </div>
+
+      <!-- HAPSARI -->
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-6 hover:shadow-lg transition">
+        <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">
+          <img src="https://komunita.id/wp-content/uploads/2017/07/Federasi-Hapsari-300x225.png" alt="Italian Trulli">
+
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-pink-600">Himpunan Serikat Perempuan Indonesia (HAPSARI)</h3>
+          <p class="text-gray-700 mt-2">
+            Organisasi pemberdayaan perempuan dengan visi agar perempuan berani mengeluarkan pendapatnya.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="wiki-glosarium" class="page hidden min-h-screen pt-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <button onclick="showPage('glosarium')" class="mb-6 inline-block px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+      ← Kembali ke Wiki
+    </button>
+    
+    <!-- Copy-paste daftar istilahmu di sini -->
+    <div id="glosarium-list" class="space-y-6">
+     
+    
+    <!-- Judul -->
+    <div class="text-center mb-12">
+   <h1 class="text-4xl font-extrabold text-pink-600 mb-3">Glosarium</h1> 
+      <p class="text-lg text-gray-600">
+        Kumpulan istilah penting seputar kesetaraan gender.
+      </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="mb-8">
+      <input type="text" id="glosarium-search" placeholder="Cari istilah..." 
+             class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-500">
+    </div>
+
+    <!-- Daftar Istilah -->
+    <div id="glosarium-list" class="space-y-6">
+
+      <!-- Item 1 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Kesetaraan Gender</h2>
+        <p class="text-gray-700 mt-2">
+        Kesetaraan gender merupakan suatu keadaan setara antara laki-laki dan perempuan dalam hak secara hukum dan kondisi atau kualitas hidupnya sama. Kesetaraan gender merupakan salah satu hak asasi setiap manusia. 
+        </p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Emansipasi</h2>
+        <p class="text-gray-700 mt-2">
+          Proses pembebasan dari pembatasan atau diskriminasi, khususnya terkait peran perempuan dalam masyarakat.
+        </p>
+      </div>
+ <!-- Item 2 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Diskriminasi gender</h2>
+        <p class="text-gray-700 mt-2">
+         Merupakan perlakuan tidak setara antara laki-laki dan perempuan yang mempengaruhi pengalaman hidup suatu individu. <br><br>
+Bentuk dari pembedaan atau diskriminasi gender umumnya sangat beragam, diantaranya adalah: <b>marginalisasi, subordinasi, streotipe, burden, serta kekerasan (violence).</b> Salah satu faktor maraknya diskriminasi gender terutama di Indonesia adalah budaya <b>patriarki.</b>
+        </p>
+      </div>
+      <!-- Item 3 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Patriarki</h2>
+        <p class="text-gray-700 mt-2">
+          Sistem sosial yang menempatkan laki-laki sebagai pemegang kekuasaan yang utama dan mendominasi.
+        </p>
+      </div>
+<!-- Item 3 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Matriarki</h2>
+        <p class="text-gray-700 mt-2">
+          Matriarki adalah lawan dari patriarki, yaitu sistem sosial yang didominasi oleh kepemimpinan perempuan. <br><br>Matriarki dapat diartikan juga sebagai sistem sosial hipotetis di mana ibu atau perempuan tua mempunyai kekuasaan mutlak atas kelompok keluarga; dengan perluasan, satu atau lebih perempuan (seperti dalam dewan) menggunakan tingkat kekuasaan yang sama atas komunitas secara keseluruhan.
+        </p>
+      </div>
+      <!-- Item 4 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Marginalisasi</h2>
+        <p class="text-gray-700 mt-2">
+         Marginalisasi adalah upaya peminggiran atau pemisahan akibat perbedaan jenis kelamin yang mengakibatkan kemiskinan. Hal ini menyebabkan hak-hak yang dimiliki kaum termaginalkan semakin tergerus sehingga mereka tak punya kesempatan mengembangkan dirinya.
+        </p>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Subordinasi</h2>
+        <p class="text-gray-700 mt-2">
+          Merupakan anggapan yang menyatakan bahwa suatu peran yang dilakukan oleh satu jenis kelamin lebih rendah dari yang lain. Alhasil, suara dari golongan yang dinomorduakan itu cenderung tidak didengar dan dianggap tidak penting.
+        </p>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Stereotip</h2>
+        <p class="text-gray-700 mt-2">
+         Stereotip merupakan penilaian atau prasangka terhadap seseorang yang didasarkan pada karakteristik tertentu.
+        </p>
+      </div>
+       <!-- Item 5 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Kekerasan (Violence)</h2>
+        <p class="text-gray-700 mt-2">
+        Kekerasan, biasanya terjadi terhadap perempuan, merupakan salah satu wujud tindak diskriminasi gender yang sering terjadi. Kekerasan ini dapat terjadi secara psikologis, seksual, fisik, maupun ekonomi.
+        </p>
+      </div>
+       <!-- Item 5 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Beban Ganda (Burden)</h2>
+        <p class="text-gray-700 mt-2">
+        Burden merupakan bentuk diskriminasi gender yang terjadi ketika beban kerja yang diterima salah satu gender lebih banyak dibandingkan jenis kelamin lainnya.<br>
+Contoh; perempuan dinilai lebih rajin dibanding laki-laki sehingga semua pekerjaan rumah tangga menjadi tanggung jawab perempuan. Jadi, meski sudah berkarier di luar rumah, perempuan tetap dituntut untuk menjalankan pekerjaan rumah tangga.
+        </p>
+      </div>
+        <!-- Item 5 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Maskulinitas</h2>
+        <p class="text-gray-700 mt-2">
+      Maskulinitas adalah kumpulan karakteristik sosial, perilaku, dan nilai-nilai yang dilekatkan pada anak laki-laki dan pria. Contoh; kekuatan, kemandirian, dan ketegasan. <br>Konsep ini bukanlah sesuatu yang alami secara biologis, melainkan merupakan konstruksi sosial yang dibentuk oleh kebudayaan dan norma masyarakat dari waktu ke waktu. 
+        </p>
+      </div>
+        <!-- Item 5 -->
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-700">Feminitas</h2>
+        <p class="text-gray-700 mt-2">
+    Feminitas adalah sekumpulan karakteristik, perilaku, dan peran yang secara tradisional dikaitkan dengan perempuan dan anak perempuan. Contoh; kelembutan dan keibuan. <br>Namun kini dipahami sebagai konstruksi sosial yang dinamis dan multidimensional, bukan hanya terikat pada jenis kelamin biologis.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Fitur pencarian
+  const searchInput = document.getElementById("glosarium-search");
+  const items = document.querySelectorAll("#glosarium-list > div");
+
+  searchInput.addEventListener("input", function() {
+    const query = this.value.toLowerCase();
+    items.forEach(item => {
+      const text = item.innerText.toLowerCase();
+      item.style.display = text.includes(query) ? "block" : "none";
+    });
+  });
+</script>
+
+        </div>
+
+<!-- Contact Page -->
+<div id="contact" class="page hidden min-h-screen pt-16 bg-pink-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <br>
+    <center>
+      <a href="https://fontmeme.com/fonts/braven-font/"><img src="https://fontmeme.com/permalink/250914/2774d143fe2dad33a317e93d3e78dda3.png" alt="braven-font" border="0"></a>
+      </a>
+    </center>
+    <br><br>
+
+    <!-- Siapa Kami -->
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-10">
+      <h2 class="text-2xl font-bold text-pink-600 mb-4">Siapa Kami?</h2>
+      <p class="text-gray-700 leading-relaxed mb-4">
+        <b>E-EMAS</b> lahir dari semangat tim kami untuk mengedukasi dan mendukung semua orang agar berani bersuara mengenai kesetaraan gender. 
+        Kami menyadari bahwa isu ini masih seringkali terabaikan, padahal perjalanan menuju kesetaraan belum selesai. 
+      </p>
+      <p class="text-gray-700 leading-relaxed mb-4">
+        Melalui platform ini, kami berharap <b>E-EMAS</b> dapat menjadi ruang bagi semua kalangan untuk menyuarakan hak-haknya sekaligus memperoleh edukasi tentang kesetaraan gender.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        Kami juga ingin mengapresiasi tiga sosok utama di balik pengembangan situs web E-EMAS: 
+        <span class="font-semibold text-yellow-700">Raya</span> sebagai developer utama, 
+        <span class="font-semibold text-yellow-700">Navara</span> sebagai kontributor konten aktif, dan 
+        <span class="font-semibold text-yellow-700">Syahira</span> sebagai salah satu content writer.
+      </p>
+    </div>
+
+    <!-- Grid: Kirim Karya + Informasi Kontak -->
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Kirim Karya -->
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h3 class="text-xl font-semibold mb-4">Kirim Karya</h3>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd5AOqvcRwfNtsUu2SulPwvCfiWbhpIFdNsaMpYX9_Mwl_ERg/viewform?embedded=true" 
+                width="100%" height="400" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+      </div>
+
+      <!-- Informasi Kontak -->
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h3 class="text-xl font-semibold mb-4">Informasi Kontak</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-gray-800"> Email</h4>
+            <p class="text-gray-600">e.emas.id@gmail.com</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-gray-800">WhatsApp</h4>
+            <p class="text-gray-600">+62 xxx</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-gray-800"> Instagram</h4>
+            <p class="text-gray-600">@xxx</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-gray-800">Alamat</h4>
+            <p class="text-gray-600">Serang, Indonesia</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Page navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            
+            pages.forEach(page => page.classList.add('hidden'));
+            navBtns.forEach(btn => btn.classList.remove('text-purple-600'));
+            
+            document.getElementById(pageName).classList.remove('hidden');
+            
+            const activeBtn = document.querySelector(`[onclick="showPage('${pageName}')"]`);
+            if (activeBtn) activeBtn.classList.add('text-purple-600');
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Quiz functionality
+        const quizQuestions = [
+            {
+                question: "Apa pendekatan favorit Anda dalam memecahkan masalah?",
+                options: [
+                    { text: "Diplomasi dan dialog", value: "kartini" },
+                    { text: "Aksi langsung dan berani", value: "malala" },
+                    { text: "Pendidikan dan pengetahuan", value: "curie" },
+                    { text: "Kepemimpinan dan organisasi", value: "dewi" }
+                ]
+            },
+            {
+                question: "Dalam situasi sulit, Anda lebih memilih untuk:",
+                options: [
+                    { text: "Menulis dan menyuarakan isu", value: "kartini" },
+                    { text: "Berdiri di barisan depan", value: "malala" },
+                    { text: "Meneliti dan mencari solusi", value: "curie" },
+                    { text: "Membangun sistem baru", value: "dewi" }
+                ]
+            },
+            {
+                question: "Apa yang paling menginspirasi Anda?",
+                options: [
+                    { text: "Kemerdekaan dan kebebasan", value: "kartini" },
+                    { text: "Keadilan dan kesetaraan", value: "malala" },
+                    { text: "Pengetahuan dan penemuan", value: "curie" },
+                    { text: "Pendidikan untuk semua", value: "dewi" }
+                ]
+            },
+            {
+                question: "Bagaimana Anda menghadapi tantangan?",
+                options: [
+                    { text: "Dengan sabar dan strategi", value: "kartini" },
+                    { text: "Dengan keberanian mutlak", value: "malala" },
+                    { text: "Dengan analisis ilmiah", value: "curie" },
+                    { text: "Dengal kolaborasi tim", value: "dewi" }
+                ]
+            },
+            {
+                question: "Apa warisan yang ingin Anda tinggalkan?",
+                options: [
+                    { text: "Penerangan dan kesadaran", value: "kartini" },
+                    { text: "Perubahan sistemik", value: "malala" },
+                    { text: "Penemuan ilmiah", value: "curie" },
+                    { text: "Generasi penerus yang terdidik", value: "dewi" }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let quizAnswers = {};
+
+        function startQuiz() {
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-questions').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion < quizQuestions.length) {
+                const question = quizQuestions[currentQuestion];
+                const container = document.getElementById('question-container');
+                
+                container.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-4">${question.question}</h3>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-center p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q${currentQuestion}" value="${option.value}" class="mr-3">
+                                <span>${option.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (selected) {
+                quizAnswers[selected.value] = (quizAnswers[selected.value] || 0) + 1;
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-questions').classList.add('hidden');
+            
+            const scores = Object.entries(quizAnswers).sort((a, b) => b[1] - a[1]);
+            const topResult = scores[0][0];
+            
+            const results = {
+                kartini: {
+                    title: "R.A. Kartini",
+                    description: "Anda memiliki jiwa pemberontak yang damai dan visioner. Seperti Kartini, Anda percaya pada kekuatan pendidikan dan pengetahuan sebagai alat untuk membebaskan. Anda tidak takut menyuarakan pendapat dan berjuang untuk yang tertindas.",
+                    achievements: "Membuka sekolah untuk perempuan, menulis surat-surat yang menginspirasi generasi"
+                },
+                malala: {
+                    title: "Malala Yousafzai",
+                    description: "Anda adalah pejuang yang berani dan tidak gentar menghadapi tantangan. Seperti Malala, Anda percaya bahwa setiap anak perempuan berhak mendapatkan pendidikan dan tidak akan diam melihat ketidakadilan.",
+                    achievements: "Juara Nobel Perdamaian termuda, pendiri Malala Fund"
+                },
+                curie: {
+                    title: "Marie Curie",
+                    description: "Anda memiliki pikiran analitis dan dedikasi terhadap pengetahuan. Seperti Marie, Anda percaya bahwa ilmu pengetahuan dapat mengubah dunia dan tidak membiarkan gender menghalangi aspirasi Anda.",
+                    achievements: "Dua kali pemenang Nobel, pendiri Radium Institute"
+                },
+                dewi: {
+                    title: "Dewi Sartika",
+                    description: "Anda adalah pemimpin alami dengan visi untuk mendidik dan menginspirasi. Seperti Dewi Sartika, Anda percaya pada pembangunan sistem yang memberdayakan perempuan melalui pendidikan.",
+                    achievements: "Mendirikan Sekolah Puteri pada 16 Januari 1904, sekolah itu berlokasi di Paseban Kulon Pendopo, Kabupaten Bandung. Dewi Sartika diangkat menjadi Pahlawan Nasional pada tahun 1966."
+                   },
+                
+              nelson: {
+                    title: "Nelson Mandela",
+                    description: "Anda adalah pemimpin alami dengan visi untuk mendidik dan menginspirasi. Seperti Dewi Sartika, Anda percaya pada pembangunan sistem yang memberdayakan perempuan melalui pendidikan.",
+                    achievements: "Mendirikan Sekolah Puteri pada 16 Januari 1904, sekolah itu berlokasi di Paseban Kulon Pendopo, Kabupaten Bandung. Dewi Sartika diangkat menjadi Pahlawan Nasional pada tahun 1966."
+                }
+            };
+
+            const result = results[topResult];
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('result-content').innerHTML = `
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-purple-600 mb-4">${result.title}</h3>
+                    <p class="text-gray-700 mb-4">${result.description}</p>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold mb-2">Pencapaian Utama:</h4>
+                        <p class="text-sm text-gray-600">${result.achievements}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            quizAnswers = {};
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-start').classList.remove('hidden');
+        }
+   // Interactive Story functionality
+        const storyData = {
+            start: {
+                text: "<b>[Malam itu, Tara sedang membaca buku.]</b><br>“Nak, mau sampai kapan kamu membaca?”<br> Tara mengalihkan diri dari buku kesayangannya, “Sudah larut malam.” Ibunya kembali berkata.<br>“Di siang hari aku tidak akan dapat membaca buku semudah ini, Bu. Aku ingin pintar, suatu saat aku harus menjadi aktivis hebat seperti ibu, kan?” balasku.<br>Senyum kecil terlihat di bibirnya, terlihat dipaksakan karena sorot matanya tak dapat berbohong. “Suatu saat, akan tercipta Indonesia yang seluruh perempuannya dapat belajar dan membaca. Kita akan berusaha.” Kugenggam tangan ibuku, pasti.<br><br><b>[5 tahun kemudian]</b><br>Usiaku beranjak 15 tahun, aktivis perempuan bertambah banyak saat itu, mereka tidak hanya belajar namun juga mengajak perempuan lainnya untuk belajar, mengajarkan apa yang mereka tahu. Rumahku menjadi sekolah sementara bagi mereka. Tidak mudah menjadi seorang aktivis di negeri penuh patriaki, seluruh indranya telah tertutup oleh ego.<br>Pada hari itu, para aktivis yang telah bersusah payah dihancurkan oleh mereka.<br>“Tara, tara!” Temannya berseru.<br>“Masalah, ra.”<br>Aku tahu. Banyak orang tua yang patriaki mengetahui anak perempuannya diam-diam kesini untuk belajar kemudian memilih untuk membuat keributan. Semenjak tidak ada bapak, sulit untuk kami berperang dengan lelaki penuh ego di luar sana.<br><br>Ibu berdiri, “Biar ibu saja.” Aku menyusulnya, tidak mungkin kubiarkan ia pergi sendirian.<br>Suasana di luar sangat buruk, bahkan teras rumah kami dipenuhi sampah. ",
+                choices: [
+                    { text: "Diam saja", next: "silent" },
+                    { text: "Mendukung perempuan. ", next: "hr_talk" },
+                  
+                ]
+            },
+            silent: {
+                text: "Ibu dan aku tak dapat berkata apapun saat itu, terlalu banyak orang-orang di sana membuat kami takut. Kami mencoba menutupi akses masuk ke dalam, namun tentu saja mereka tidak akan menyerah pada dua perempuan.",
+                choices: [
+                 
+                ]
+            },
+            hr_talk: {
+                text: "“Kalian yang tidak mengerti tentang kodrat! Selama ini merendahkan perempuan. Tak pernah sekalipun kami mengajarkan keburukan, selalu kuajari untuk menghormati setiap manusia. Kalian telah belajar sedari dulu, kuharap otak kalian dapat belajar moral!” <br><br>Balasanku disusul dengan teriakan marah, mereka seperti telah kehilangan akal. Ibu mencoba melindungiku dan menjaga agar mereka tak bisa masuk.",
+                choices: [
+                    { text: "Lanjut", next: "wait_result" },
+                  
+                ]
+           
+            },
+            boss_talk: {
+                text: "Atasan mengakui kinerja Tara tapi mengatakan 'ini budaya perusahaan'. Dia menyarankan Tara untuk 'lebih sabar'.",
+                choices: [
+                    { text: "Ambil saran dan tetap bekerja keras", next: "continue_hard" },
+                    { text: "Pertimbangkan keberatan tertulis", next: "formal_complaint" }
+                ]
+            },
+            new_job: {
+                text: "Tara mendapatkan pekerjaan baru di perusahaan dengan kebijakan kesetaraan yang lebih baik. Dia menjadi contoh untuk perempuan lain.",
+                ending: "positive"
+            },
+            wait_result: {
+                text: "“Sia-sia saja berbicara dengan perempuan, kalian lah yang tidak mempunyai otak! Menyingkirlah!” <br><br>Tenaga mereka terlalu besar, pertahanan kami ditembus, mereka memaksa masuk kedalam rumah, mengambil anak-anak mereka. Terlihat seperti kiamat, para aktivis dipukuli dan dicaci-maki, yang merupakan anggota keluarga ditarik keluar secara paksa.<br><br><b>[Semenjak saat itu, rumahku menjadi kosong, telah hancur. Ibu tetap tegar meski kondisinya berangsur-angsur memburuk, ia melemah semenjak kehilangan bapak.]</b><br><br>“Kuharap bapak masih ada, kuharap lelaki-lelaki di sini dapat berpikir seperti bapak,” ucapku ketika menyiapkan obat untuk ibu.<br>“Kita akan berusaha nak, Kita harus meneruskan jasa Kartini.” Ibu terbatuk-batuk, kulitnya pucat pasi. Tangannya tetap menulis, “Kau pun pasti akan memiliki lelaki seperti bapak.”<br>Aku menggeleng, “Paman akan menjodohkanku dengan Candra, Bu. Kita tahu keluarganya patriaki.”<br>“Pamanmu mengetahui Candra, ia berkata Candra berbeda, Ibu percaya.”<br>Keesokan harinya aku bertemu dengan Candra dan keluarganya, aku dirias dengan cantik. Keluarga kami menyiapkan banyak makanan dan minuman untuk mereka, paman dan bibi menemani kami.",
+                choices: [
+                    { text: "Lanjut", next: "big_decision" }
+                ]
+            },
+            collect_evidence: {
+                text: "Dengan data yang dikumpulkan, Tara membuat presentasi yang meyakinkan tentang kesenjangan gaji. Manajemen terpaksa menindaklanjuti.",
+                ending: "positive"
+            },
+            follow_mentor: {
+                text: "Dengan strategi mentor, Tara berhasil menegosiasikan kenaikan gaji dan menjadi mentor untuk perempuan lain.",
+                ending: "positive"
+            },
+            support_group: {
+                text: "Kelompok dukungan yang dibentuk Tara menjadi kekuatan kolektif yang mengubah kebijakan perusahaan.",
+                ending: "positive"
+            },
+            continue_hard: {
+                text: "Meskipun bekerja keras, Tara menyadari sistem tidak berubah. Dia memutuskan untuk menjadi agen perubahan.",
+                ending: "neutral"
+            },
+            formal_complaint: {
+                text: "Komplain tertulis Tara memicu investigasi internal. Hasilnya mengarah pada revisi kebijakan kesetaraan gender.",
+                ending: "positive"
+            },
+            big_decision: {
+                text: "“Tara, kau baik-baik dengan mereka. Ingat, Candra keluarganya patriaki, tapi ia tidak.”<br><br>Paman mengatakan itu untuk kesekian kalinya, ia takut aku akan salah bicara di depan keluarga Candra.<br>Aku mengangguk, “Tenang saja, Paman.”<br>Keluarga Candra telah sampai, kami menyambutnya. Mereka mengenakan pakaian adat, terlihat berkualitas dan kutahu harganya fantastis. Tak seperti bayanganku, keluarga Candra sangat sopan. Mereka memberi salam pada seluruh keluargaku, saat berkenalan pun sangat sopan.<br>“Nak Tara, boleh saya bertanya?” Bapak Candra bertanya padaku, nadanya lembut sekali.<br>“Silahkan, pak.”<br>“Kamu masih jadi aktivis perempuan?”<br> Aku terkejut, tak menyangka bahwa calon mertuanya akan bertanya tentang hal itu. Mengetahui keluarga Candra yang patriaki, aku bingung memilih kata untuk menjawabnya.<br><br><b>Apa yang harus kukatakan?</b> ",
+                choices: [
+                    { text: "Iya, saya masih menjadi aktivis perempuan.", next: "agent_change" },
+                    { text: "Tidak, saya tak lagi menjadi aktivis perempuan.", next: "own_company" }
+                ]
+            },
+            agent_change: {
+                text: "“Iya, pak. Saya masih menjadi aktivis perempuan,” ucapku tegas. Ruang tamu lenggang beberapa saat.<br>“Kami sudah tahu itu, tapi mohon ingat bahwa pemimpinmu tetap Candra,” Bapak Candra kembali berkata.<br>Candra mengangkat tangannya, meminta pembicaraan di hentikan.<br> “Kami pasti akan bicarakan hubungan rumah tangga kami, Pak.” <br>Bapak Candra berdeham, kemudian mengangguk. Aku tersadar bahwa Candra telah berkomunikasi dengan keluarganya sebelum melamarku. <br> <br>Hari itu berjalan baik, dua minggu setelahnya pernikahan kami di selenggarakan. Candra dan aku memiliki komitmen yang tidak merugikan siapapun dalam hubungan kami.<br>Seorang lelaki yang sangat lembut, ia tak masalah dimintai bantuan untuk pekerjaan rumah tangga, tak masalah bila aku membantunya bekerja. Bahkan kerap kali aku membuka kelas di rumah kita, ia melindungiku. <br><br> Keluarga Candra memanglah patriaki, tetapi Candra tidak akan membiarkan keluarganya menyakiti Istinya, sungguh aku bersyukur dapat menikah dengan Candra. Setelah 2 tahun umur pernikahan, kami dikaruniai seorang anak perempuan. Ketika saat itu anak perempuan menjadi aib, Candra membuat perayaan atas kelahiran anak kami. Membuat seluruh warga yang memiliki anak perempuan ikut bahagia. Perlahan-lahan, kami membantu mewujudkan Indonesia dengan bangsa yang adil.",
+               ending: "positive"
+            },
+            own_company: {
+                text: "“Tidak lagi, pak. Saya hanya mengurus Ibu saya di rumah,” kataku, lebih baik aku mencari aman pada pertemuan pertama kita. Lagipula, Candra berbeda, bukan? <br>Ibu dan Candra terlihat terkejut, “Apa yang kau katakan, nak?” bisik ibunya. Saat yang bersamaan Bapak Candra tertawa terbahak-bahak, sungguh aku tak mengerti situasi ini.<br<br>“Sudah kami bilang, Candra. Mustahil seorang perempuan dapat menjadi lebih tinggi dibanding laki-laki, setara saja tidak bisa.” <br>Ibu berdiri, wajahnya merah padam. “Kami tidak pernah merendahkan laki-laki. Lagipula apa salahnya kami belajar? Mengapa kalian sangat takut?” Bapak Candra jelas tak terima mendengarnya, alisnya menukik tajam.<br>Ibu tak peduli, menatapku. “Ibu kecewa padamu, Tara.” Lalu ia pergi meninggalkan ruang tamu. Keluarga Candra pun tidak terima atas perlakuan ibuku, akhirnya mereka memilih untuk pergi dan membatalkan perjodohan.",
+                choices: [
+                    { text: "Hampiri Ibu", next: "hampiri_ibu" },
+                    
+                ]
+            },
+            hampiri_ibu: {
+                text: "Kucoba untuk menghampiri ibuku, ia menepis tanganku. <br> <br>“Bagaimana kau bisa merendahkan perempuan hanya demi perjodohan? Kau benar-benar kehabisan otakmu, Tara!” <br> <br> Ibu benar-benar marah. Paman dan Bibi mencoba untuk menenangkannya namun tak bisa, Ibu sedang emosional saat ini.<br>Sejak saat itu kami jarang berbicara. Ibu tetap menulis banyak buku, mengajak perempuan belajar, namun sia-sia. Aku tidak dapat membantu banyak, aku sudah tidak punya muka lagi di depannya. ",
+               ending: "negative"
+            }
+        };
+
+        let currentStory = 'start';
+        let storyPath = [];
+
+        function startStory() {
+            document.getElementById('story-start').classList.add('hidden');
+            document.getElementById('story-content').classList.remove('hidden');
+            showStoryNode('start');
+        }
+
+        function showStoryNode(nodeId) {
+            const node = storyData[nodeId];
+            storyPath.push(nodeId);
+            
+            if (node.ending) {
+                endStory(node.ending, node.text);
+                return;
+            }
+
+            document.getElementById('story-text').innerHTML = `<p class="text-lg mb-4">${node.text}</p>`;
+            
+            const choicesContainer = document.getElementById('story-choices');
+            choicesContainer.innerHTML = '';
+            
+            node.choices.forEach(choice => {
+                const button = document.createElement('button');
+                button.className = "w-full text-left p-4 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors";
+                button.textContent = choice.text;
+                button.onclick = () => showStoryNode(choice.next);
+                choicesContainer.appendChild(button);
+            });
+        }
+
+        function endStory(endingType, finalText) {
+            document.getElementById('story-content').classList.add('hidden');
+            document.getElementById('story-end').classList.remove('hidden');
+            
+            let message = '';
+            if (endingType === 'positive') {
+                message = `<div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">🌟 Cerita Positif!</h3>
+                    <p class="text-green-700">${finalText}</p>
+                    <p class="mt-4 text-sm text-green-600">Tara memilih untuk menjadi agen perubahan, menginspirasi perempuan lain untuk berani mengambil langkah.</p>
+                </div>`;
+            } else {
+                message = `<div class="bg-amber-50 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">💭 Refleksi</h3>
+                    <p class="text-amber-700">${finalText}</p>
+                    <p class="mt-4 text-sm text-amber-600">Setiap pilihan membawa konsekuensi. Yang penting adalah terus bergerak maju dan mencari solusi.</p>
+                </div>`;
+            }
+            
+            document.getElementById('end-content').innerHTML = message;
+        }
+
+        function resetStory() {
+            currentStory = 'start';
+            storyPath = [];
+            document.getElementById('story-end').classList.add('hidden');
+            document.getElementById('story-start').classList.remove('hidden');
+        }
+
+        // Story detail modal
+        function showStoryDetail(storyId) {
+            const stories = {
+                kartini: {
+                    title: "R.A. Kartini - Pahlawan Emansipasi Wanita",
+                    content: `
+                        <p><strong>Raden Ajeng Kartini</strong> (21 April 1879 - 17 September 1904) adalah seorang tokoh emansipasi wanita Indonesia dan pahlawan nasional.</p>
+                        <h4 class="font-semibold mt-4 mb-2">Kontribusi Utama:</h4>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Membuka sekolah untuk perempuan di pinggir kali Jepara</li>
+                            <li>Menulis surat-surat yang menginspirasi perjuangan kesetaraan gender</li>
+                            <li>Mendirikan sekolah bagi perempuan dengan keterampilan dasar</li>
+                        </ul>
+                        <h4 class="font-semibold mt-4 mb-2">Warisan:</h4>
+                        <p>Hari Kartini (21 April) diperingati sebagai hari emansipasi wanita Indonesia. Prinsip-prinsipnya tentang pendidikan dan kesetaraan tetap relevan hingga kini.</p>
+                    `
+                },
+                malala: {
+                    title: "Malala Yousafzai - Suara Pendidikan Global",
+                    content: `
+                        <p><strong>Malala Yousafzai</strong> (lahir 12 Juli 1997) adalah aktivis pendidikan asal Pakistan dan pemenang Nobel Perdamaian termuda.</p>
+                        <h4 class="font-semibold mt-4 mb-2">Perjuangan Utama:</h4>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Membela hak pendidikan anak perempuan di Pakistan</li>
+                            <li>Survived Taliban assassination attempt</li>
+                            <li>Founded the Malala Fund</li>
+                        </ul>
+                        <h4 class="font-semibold mt-4 mb-2">Prestasi:</h4>
+                        <p>Nobel Peace Prize 2014, penulis buku "I Am Malala", dan menjadi suara global untuk pendidikan perempuan.</p>
+                    `
+                },
+                dewi: {
+                    title: "Dewi Sartika - Pelopor Pendidikan Perempuan",
+                    content: `
+                        <p><strong>Dewi Sartika</strong> (4 Desember 1884 - 11 September 1947) adalah tokoh pendidikan perempuan Indonesia.</p>
+                        <h4 class="font-semibold mt-4 mb-2">Karya Besar:</h4>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Mendirikan "Sekolah Isteri" pada 16 Januari 1904, sekolah itu berlokasi di Paseban Kulon Pendopo, Kabupaten Bandung.</li>
+                            <li>Mengembangkan sistem pendidikan modern untuk perempuan</li>
+                            <li>Menjadi kepala sekolah pertama perempuan di Hindia Belanda</li>
+                        </ul>
+                        <h4 class="font-semibold mt-4 mb-2">Pengakuan:</h4>
+                        <p>Dinobatkan sebagai Pahlawan Nasional Indonesia dan sekolah-sekolah dinamai berdasarkan namanya.</p>
+                    `
+                },
+                marie: {
+                    title: "Marie Curie - Ilmuwan Perintis",
+                    content: `
+                        <p><strong>Marie Skłodowska Curie</strong> (7 November 1867 - 4 Juli 1934) adalah ilmuwan Polandia-Prancis dan pemenang dua Nobel.</p>
+                        <h4 class="font-semibold mt-4 mb-2">Penemuan Penting:</h4>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Penemuan radioaktivitas</li>
+                            <li>Penemuan elemen radium dan polonium</li>
+                            <li>Pengembangan teori radiasi</li>
+                        </ul>
+                        <h4 class="font-semibold mt-4 mb-2">Prestasi:</h4>
+                        <p>Dua kali pemenang Nobel (Fisika 1903, Kimia 1911) dan menjadi ilmuwan wanita pertama yang sangat berpengaruh.</p>
+                    `
+                }
+            };
+
+            const story = stories[storyId];
+            if (story) {
+                document.getElementById('modal-title').textContent = story.title;
+                document.getElementById('modal-content').innerHTML = story.content;
+                document.getElementById('story-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeStoryModal() {
+            document.getElementById('story-modal').classList.add('hidden');
+        }
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Pesan Anda telah terkirim! Kami akan segera merespons.');
+            this.reset();
+        });
+
+        // Initialize
+        showPage('home');
+    </script>
+</body>
+</html>
